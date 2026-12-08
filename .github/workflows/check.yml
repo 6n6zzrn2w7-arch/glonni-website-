@@ -11,6 +11,9 @@ jobs:
           sleep 45
           for t in A AAAA; do echo "glonni.de $t: $(dig +short glonni.de $t | tr '\n' ' ')"; done
           echo "www.glonni.de: $(dig +short www.glonni.de | tr '\n' ' ')"
+          echo "CAA glonni.de: $(dig +short glonni.de CAA | tr '\n' ' ')"
+          echo "CAA de: $(dig +short de CAA | tr '\n' ' ')"
+          echo "_github-pages-challenge TXT: $(dig +short TXT _github-pages-challenge-6n6zzrn2w7-arch.glonni.de)"
           for u in http://glonni.de/ https://glonni.de/ http://www.glonni.de/ https://www.glonni.de/; do
             echo "-- $u"; curl -4 -s -o /dev/null -D - --max-time 20 "$u" | grep -iE '^(HTTP|server|location|strict)' || echo "keine Antwort / Zertifikat noch nicht fertig"
           done
