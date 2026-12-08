@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Geländeplan – Glonni Cup 2027 · WSV Glonn</title>
-<meta name="description" content="Geländeplan des Glonni Cup 2027 am Übungslift Tennladen in Niederau: Start, Rennpiste, Ziel, Lifte, Parkplatz, Verpflegung und Rahmenprogramm.">
+<title>Geländeplan – 1. Glonni Cup · WSV Glonn</title>
+<meta name="description" content="Geländeplan des 1. Glonni Cup am Übungslift Tennladen in Niederau: Start, Rennpiste, Ziel, Lifte, Parkplatz, Verpflegung und Rahmenprogramm.">
 <meta name="theme-color" content="#195996">
-<meta property="og:title" content="Geländeplan – Glonni Cup 2027">
+<meta property="og:title" content="Geländeplan – 1. Glonni Cup">
 <meta property="og:description" content="So findet ihr euch beim Kinder-Skirennen des WSV Glonn zurecht.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230D47A1'/%3E%3Ctext x='32' y='45' font-family='Arial Black,Arial' font-weight='900' font-size='38' text-anchor='middle' fill='white'%3EG%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/fonts.css">
@@ -349,7 +349,7 @@ dialog.req .x{position:absolute;right:14px;top:12px;width:40px;height:40px;borde
     <div class="mapcol">
       <div class="apphead">
         <div class="ttl">
-          <span class="kicker">Glonni Cup 2027 · Übungslift Tennladen · Niederau</span>
+          <span class="kicker">1. Glonni Cup · Übungslift Tennladen · Niederau</span>
           <h1>Gelände<span class="l2">plan</span></h1>
         </div>
         <div class="chips" role="group" aria-label="Kategorien filtern">
@@ -1462,7 +1462,7 @@ dialog.req .x{position:absolute;right:14px;top:12px;width:40px;height:40px;borde
   <div class="wrap">
     <div class="grid">
       <div>
-        <span class="kicker" style="color:var(--navy)">Glonni Cup 2027</span>
+        <span class="kicker" style="color:var(--navy)">1. Glonni Cup</span>
         <h2>Seid ihr dabei?</h2>
         <p>Sonntag, 17. Januar 2027 am Übungslift Tennladen in Niederau. Für alle Pistenheldinnen und Pistenhelden von U4 bis U10.</p>
         <a class="btn btn-n" href="index.html#anmeldung">Zur Anmeldung</a>
@@ -1807,7 +1807,7 @@ var GROUPS={sponsor:MODE==='visitor'?'Rennen':'Werbeflächen'};
   function buildText(){
     var lines=merk.map(function(m){return '- '+labelOf(m)});
     var f=$('#fFirma').value.trim(), n=$('#fName').value.trim(), msg=$('#fMsg').value.trim();
-    return 'Hallo Glonni-Team,\n\nwir interessieren uns für folgende Flächen beim Glonni Cup 2027 (17.01.2027, Niederau):\n\n'+lines.join('\n')+
+    return 'Hallo Glonni-Team,\n\nwir interessieren uns für folgende Flächen beim 1. Glonni Cup (17.01.2027, Niederau):\n\n'+lines.join('\n')+
       (msg?'\n\n'+msg:'')+'\n\nBitte schicken Sie uns Details und Preise.\n\nViele Grüße'+(n?'\n'+n:'')+(f?'\n'+f:'');
   }
   function renderReq(){
@@ -1821,7 +1821,7 @@ var GROUPS={sponsor:MODE==='visitor'?'Rennen':'Werbeflächen'};
   }
   function updateMail(){
     var f=$('#fFirma').value.trim();
-    $('#sendMail').href='mailto:'+MAIL+'?subject='+encodeURIComponent('Sponsoring-Anfrage Glonni Cup 2027'+(f?' – '+f:''))+'&body='+encodeURIComponent(buildText());
+    $('#sendMail').href='mailto:'+MAIL+'?subject='+encodeURIComponent('Sponsoring-Anfrage 1. Glonni Cup'+(f?' – '+f:''))+'&body='+encodeURIComponent(buildText());
   }
   ['#fFirma','#fName','#fMsg'].forEach(function(s){$(s).addEventListener('input',updateMail)});
   $('#cart').addEventListener('click',function(){renderReq(); if(req.showModal)req.showModal(); else req.setAttribute('open','')});

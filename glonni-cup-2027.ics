@@ -3,22 +3,25 @@ VERSION:2.0
 PRODID:-//WSV Glonn//Glonni Cup//DE
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:Glonni Cup 2027
+X-WR-CALNAME:1. Glonni Cup
 BEGIN:VEVENT
 UID:glonni-cup-2027@wsv-glonn
 DTSTAMP:20261112T120000Z
 DTSTART:20270117T073000Z
 DTEND:20270117T130000Z
-SUMMARY:Glonni Cup 2027 – Kinder-Skirennen des WSV Glonn
-DESCRIPTION:Das Kinder-Skirennen des WSV Glonn für U4 bis U10. Spaß statt
-  Druck!\n\nAnmeldung & Warm-up ab ca. 08:30 Uhr\, Probeläufe ab 09:30 Uhr
- \, Rennstart 11:00 Uhr\, danach Siegerehrung und Familienprogramm. Die gen
- auen Zeiten und der Austragungsort folgen.\n\nKontakt: info@glonni.de
+SUMMARY:1. Glonni Cup – Kinder-Skirennen des WSV Glonn
+DESCRIPTION:Das Kinder-Skirennen des WSV Glonn für Kinder ab Jahrgang 2017
+ \, Wertung nach Geburtsjahrgang. Auf die Piste\, fertig\, los!\n\nStartnum
+ mernausgabe im Zielbereich ab 08:30 Uhr\, Probeläufe ab 09:30 Uhr\, Renns
+ tart 11:00 Uhr\, Siegerehrung 30 Minuten nach der letzten Zieldurchfahrt.\
+ n\nKontakt: info@glonni.de
+LOCATION:Übungslift Tennladen\, Grafenweg 312\, 6314 Wildschönau-Niederau
+ \, Österreich
 STATUS:CONFIRMED
 TRANSP:OPAQUE
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Morgen ist Glonni Cup! Ski wachsen nicht vergessen.
+DESCRIPTION:Morgen ist der 1. Glonni Cup! Ski wachsen nicht vergessen.
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT
