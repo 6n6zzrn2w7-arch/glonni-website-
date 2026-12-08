@@ -553,7 +553,7 @@ footer .meta a:hover{color:var(--hl)}
       <div class="brush enter d3">Das Zwergerl-Skirennen des WSV Glonn</div>
       <p class="lead enter d4">Ein kleiner Kobold, ein großer Traum und jede Menge Spaß im Schnee. Für unsere Pistenheldinnen und Pistenhelden von U4 bis U10.</p>
             <div class="count-label enter d4" id="countLabel">Noch bis zum Glonni Cup</div>
-      <div class="count enter d5" id="countdown" data-date="2027-01-17T10:00:00+01:00" aria-live="off">
+      <div class="count enter d5" id="countdown" data-date="2027-01-17T11:00:00+01:00" aria-live="off">
         <div><b data-u="d">00</b><span>Tage</span></div>
         <div><b data-u="h">00</b><span>Std</span></div>
         <div><b data-u="m">00</b><span>Min</span></div>
@@ -643,8 +643,8 @@ footer .meta a:hover{color:var(--hl)}
         <svg class="path" aria-hidden="true" preserveAspectRatio="none" id="coursePath"></svg>
         <img class="rider" id="rider" src="media/img/rider-362ac28f.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
         <div class="step rv"><time>08:30</time><h3>Anmeldung & Warm-up</h3><p>Startnummer abholen und mit Glonni aufwärmen.</p></div>
-        <div class="step rv"><time>09:30</time><h3>Besichtigung</h3><p>Gemeinsam die Strecke anschauen und Tore zählen.</p></div>
-        <div class="step rv"><time>10:00</time><h3>Rennstart</h3><p>Los geht's! Familie und Freunde feuern an der Strecke an.</p></div>
+        <div class="step rv"><time>09:30</time><h3>Besichtigung &amp; Probeläufe</h3><p>Gemeinsam die Strecke anschauen, Tore zählen und Probeläufe fahren.</p></div>
+        <div class="step rv"><time>11:00</time><h3>Rennstart</h3><p>Los geht's! Familie und Freunde feuern an der Strecke an.</p></div>
         <div class="step rv"><time>12:30</time><h3>Siegerehrung</h3><p>Medaille und Urkunde für jedes Kind, überreicht von Glonni.</p></div>
         <div class="step finish rv"><time>13:00</time><h3>Kinderprogramm & Ausklang</h3><p>Maskottchen-Treff, Musik, Hüpfburg, Tombola und vieles mehr.</p></div>
       </div>
@@ -983,7 +983,7 @@ footer .meta a:hover{color:var(--hl)}
 
   // Kalender
   var ev={t:'Glonni Cup 2027 – Zwergerl-Skirennen des WSV Glonn',
-    d:'Das Zwergerl-Skirennen des WSV Glonn für Kinder U4 bis U10. Spaß statt Druck!\n\nAnmeldung & Warm-up ab ca. 08:30 Uhr, Rennstart ca. 10:00 Uhr, danach Siegerehrung und Familienprogramm. Die genauen Zeiten und der Austragungsort folgen.\n\nInfos: '+location.origin+'/\nKontakt: info@glonni.de'};
+    d:'Das Zwergerl-Skirennen des WSV Glonn für Kinder U4 bis U10. Spaß statt Druck!\n\nAnmeldung & Warm-up ab ca. 08:30 Uhr, Besichtigung und Probeläufe ab 09:30 Uhr, Rennstart 11:00 Uhr, danach Siegerehrung und Familienprogramm. Die genauen Zeiten und der Austragungsort folgen.\n\nInfos: '+location.origin+'/\nKontakt: info@glonni.de'};
   var E=encodeURIComponent;
   document.getElementById('calGoogle').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+E(ev.t)+'&dates=20270117T073000Z/20270117T130000Z&details='+E(ev.d)+'&ctz=Europe/Berlin';
   document.getElementById('calOutlook').href='https://outlook.live.com/calendar/0/action/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject='+E(ev.t)+'&startdt='+E('2027-01-17T08:30:00+01:00')+'&enddt='+E('2027-01-17T14:00:00+01:00')+'&body='+E(ev.d);
