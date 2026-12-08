@@ -1,0 +1,19 @@
+name: Live-Check
+on:
+  push:
+    branches: [main]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: DNS und Antwort prüfen
+        run: |
+          sleep 60
+          for t in A AAAA; do echo "glonni.de $t: $(dig +short glonni.de $t | tr '\n' ' ')"; done
+          echo "www.glonni.de: $(dig +short www.glonni.de | tr '\n' ' ')"
+          echo "Nameserver-Sicht (ns1076.ui-dns.de): $(dig +short glonni.de A @ns1076.ui-dns.de | tr '\n' ' ')"
+          for u in http://glonni.de/ https://glonni.de/ http://www.glonni.de/ https://www.glonni.de/; do
+            echo "-- $u"; curl -4 -s -o /dev/null -D - --max-time 20 "$u" | grep -iE '^(HTTP|server|location)' || echo "keine Antwort / Zertifikat noch nicht fertig"
+          done
+          F='erstes byte %{time_starttransfer}s | gesamt %{time_total}s | %{http_code} via %{remote_ip}\n'
+          for n in 1 2 3; do curl -4 -s -o /dev/null --max-time 20 -w "$F" http://glonni.de/; done
