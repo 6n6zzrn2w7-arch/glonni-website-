@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glonni Cup – Das Zwergerl-Skirennen des WSV Glonn</title>
+<meta name="description" content="Save the Date: Glonni Cup 2027 am 17. Januar 2027 – das Zwergerl-Skirennen des WSV Glonn für Kinder U4 bis U10. Spaß statt Druck!">
+<meta name="theme-color" content="#195996">
+<meta property="og:title" content="Glonni Cup 2027 – Das Zwergerl-Skirennen des WSV Glonn">
+<meta property="og:description" content="Klein starten. Groß werden. Gemeinsam gewinnen.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230D47A1'/%3E%3Ctext x='32' y='45' font-family='Arial Black,Arial' font-weight='900' font-size='38' text-anchor='middle' fill='white'%3EG%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Anton";font-weight:400;font-display:swap;src:url(assets/fonts/font-b9beea08.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-display:swap;src:url(assets/fonts/font-db5ae356.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:600;font-display:swap;src:url(assets/fonts/font-0a7db401.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:400;font-display:swap;src:url(assets/fonts/font-4f0f26f1.woff2) format("woff2")}
+@font-face{font-family:"Barlow";font-weight:600;font-display:swap;src:url(assets/fonts/font-800311e3.woff2) format("woff2")}
+@font-face{font-family:"Permanent Marker";font-weight:400;font-display:swap;src:url(assets/fonts/font-f5617a0f.woff2) format("woff2")}
+
+:root{
+  --navy:#195996; --deep:#0F3B66; --blue:#0E88D3; --sky:#80D6F7; --ice:#E8F4FB; --snow:#F6F7F8;
+  --yellow:#D22027; --red:#D22027; --red-d:#A3141A; --grey:#DADCDD; --hl:#80D6F7; --ink:#10233F; --muted:#4A5D7A;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --brush:"Permanent Marker","Comic Sans MS",cursive;
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+body{font-family:var(--body);color:var(--ink);background:var(--snow);line-height:1.55;font-size:18px;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:.95;letter-spacing:.01em;text-transform:uppercase}
+h2{font-size:clamp(2.6rem,7vw,4.6rem);color:var(--navy)}
+h3{font-size:1.5rem;color:var(--navy)}
+.kicker{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.18em;font-size:.9rem;color:var(--blue);margin-bottom:.8rem;display:block}
+.brush{font-family:var(--brush);display:inline-block;background:var(--red);color:#fff;padding:.35em .8em .3em;transform:rotate(-2.5deg);
+  clip-path:polygon(2% 8%,30% 0,62% 6%,98% 0,100% 55%,97% 100%,60% 94%,28% 100%,0 96%,3% 50%);line-height:1.15}
+.btn{display:inline-flex;align-items:center;gap:.6em;font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:1.15rem;
+  padding:.85em 1.5em;border-radius:999px;text-decoration:none;transition:transform .2s cubic-bezier(.3,1.6,.5,1),box-shadow .2s;border:0;cursor:pointer}
+.btn:hover{transform:translateY(-3px) rotate(-1deg)}
+.btn-y{background:var(--red);color:#fff;box-shadow:0 6px 0 #8E1015}
+.btn-y:hover{box-shadow:0 9px 0 #8E1015}
+.btn-o{color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.btn-n{background:var(--navy);color:#fff;box-shadow:0 6px 0 var(--deep)}
+.btn svg{width:1.1em;height:1.1em}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s,padding .3s;padding:18px 0}
+.nav.solid{background:rgba(8,44,102,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 4px 20px rgba(0,0,0,.15);padding:10px 0}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-family:var(--display);font-weight:800;font-size:1.9rem;color:#fff;text-decoration:none;letter-spacing:.02em;display:flex;align-items:center;gap:.4em}
+.logo .crest{flex:none;width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 3px 12px rgba(0,0,0,.18);transition:width .3s,height .3s}
+.logo .crest img{width:84%;height:84%;object-fit:contain}
+.nav.solid .logo .crest{width:44px;height:44px}
+.logo .lt{line-height:1}
+.logo small{font-size:.75rem;letter-spacing:.2em;opacity:.8;font-weight:600;border-left:2px solid rgba(255,255,255,.4);padding-left:.7em;line-height:1.1}
+.nav ul{display:flex;gap:28px;list-style:none;align-items:center}
+.nav ul a{white-space:nowrap;color:#fff;text-decoration:none;font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.1em;font-size:1rem;opacity:.9}
+.nav ul a:hover{opacity:1;color:var(--hl)}
+.nav .btn{font-size:.95rem;padding:.6em 1.2em}
+@media (max-width:1080px){.nav ul{gap:18px}.nav ul a{letter-spacing:.06em}}
+.mob,.menu{display:none}
+@media (max-width:1100px){
+  .nav ul{display:none}
+  .nav .wrap{gap:10px}
+  .logo{font-size:1.6rem;gap:.35em;min-width:0}
+  .logo small{display:block;font-size:.62rem;padding-left:.55em}
+  .logo .crest{width:44px;height:44px}
+  .nav.solid .logo .crest{width:40px;height:40px}
+  .mob{display:flex;align-items:center;gap:12px}
+  .mcta{font-size:.9rem;padding:.55em 1.1em;transition:opacity .25s,transform .25s}
+  .nav.open .mcta{opacity:0;pointer-events:none;transform:translateY(-6px)}
+  .nav.open{background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .burger{width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.14);display:grid;place-content:center;gap:5px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .nav.solid .burger{background:rgba(255,255,255,.12)}
+  .burger i{display:block;width:22px;height:2.5px;border-radius:2px;background:#fff;transition:transform .35s cubic-bezier(.6,0,.3,1.3),opacity .2s}
+  .nav.open .burger{background:var(--red);color:#fff}
+  .nav.open .burger i{background:#fff}
+  .nav.open .burger i:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+  .nav.open .burger i:nth-child(2){opacity:0}
+  .nav.open .burger i:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+  .menu{display:block;position:fixed;inset:0;z-index:49;background:radial-gradient(120% 70% at 80% 0%,#2B8BD6 0%,var(--navy) 45%,var(--deep) 100%);
+    clip-path:circle(0 at calc(100% - 44px) 44px);transition:clip-path .55s cubic-bezier(.7,0,.2,1);visibility:hidden;overflow:hidden}
+  .menu.open{clip-path:circle(150% at calc(100% - 44px) 44px);visibility:visible}
+  .menu-in{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:110px 28px 40px;height:100%;overflow-y:auto}
+  .menu a:not(.btn){font-family:var(--display);font-weight:800;text-transform:uppercase;color:#fff;text-decoration:none;font-size:clamp(2.3rem,11vw,3.2rem);line-height:1.15;letter-spacing:.01em;
+    opacity:0;transform:translateX(-30px);transition:opacity .4s,transform .5s cubic-bezier(.2,1.2,.4,1),color .2s}
+  .menu a:not(.btn):active,.menu a:not(.btn):hover{color:var(--hl)}
+  .menu .btn{margin-top:22px;font-size:1.2rem;opacity:0;transform:translateY(20px);transition:opacity .4s,transform .5s cubic-bezier(.2,1.2,.4,1)}
+  .mdate{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:.9rem;color:var(--hl);margin-bottom:14px;opacity:0;transition:opacity .4s}
+  .menu.open a,.menu.open .btn,.menu.open .mdate{opacity:1;transform:none}
+  .menu.open .menu-in>*:nth-child(2){transition-delay:.12s}.menu.open .menu-in>*:nth-child(3){transition-delay:.16s}
+  .menu.open .menu-in>*:nth-child(4){transition-delay:.2s}.menu.open .menu-in>*:nth-child(5){transition-delay:.24s}
+  .menu.open .menu-in>*:nth-child(6){transition-delay:.28s}.menu.open .menu-in>*:nth-child(7){transition-delay:.32s}
+  .menu.open .menu-in>*:nth-child(8){transition-delay:.36s}.menu.open .menu-in>*:nth-child(9){transition-delay:.4s}.menu.open .menu-in>*:nth-child(10){transition-delay:.44s}.menu.open .menu-in>*:nth-child(11){transition-delay:.48s}
+  .mglonni{position:absolute;right:-6px;bottom:-34px;width:30%;max-width:135px;transform:translateY(60%) rotate(-8deg);transition:transform .7s cubic-bezier(.2,1.3,.4,1) .3s;pointer-events:none}
+  .menu.open .mglonni{transform:translateY(0) rotate(-8deg)}
+}
+@media (max-width:1100px) and (max-height:640px){.mglonni{display:none}}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;background:radial-gradient(120% 80% at 70% 30%,#2B8BD6 0%,var(--navy) 45%,var(--deep) 100%);color:#fff;overflow:hidden;display:flex;align-items:center;padding:120px 0 200px}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.hero .wrap{position:relative;z-index:4;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero h1{font-family:"Anton",Impact,var(--display);font-weight:400;letter-spacing:.005em;line-height:.92;font-size:clamp(4.4rem,14vw,9.6rem);color:#fff;text-shadow:0 6px 0 rgba(0,0,0,.18)}
+.hero::before{content:"";position:absolute;left:0;top:0;width:min(70vw,760px);aspect-ratio:520/360;background:url(media/halftone-hell.svg) no-repeat 0 0/contain;opacity:.3;pointer-events:none;z-index:1}
+.hero::after{content:"";position:absolute;right:-60px;bottom:120px;width:min(50vw,520px);aspect-ratio:520/360;background:url(media/halftone-hell.svg) no-repeat 0 0/contain;opacity:.18;transform:rotate(180deg);pointer-events:none;z-index:1}
+.hero h1 span{display:block}
+.hero h1 .l2{color:var(--hl)}
+.hero .brush{font-size:clamp(1.1rem,2.6vw,1.6rem);margin:1rem 0 1.4rem}
+.hero p.lead{font-size:1.2rem;max-width:30em;opacity:.92}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:2rem}
+.count{display:flex;gap:10px;margin-top:1.8rem}
+.count div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:10px 0 8px;width:78px;text-align:center;backdrop-filter:blur(4px)}
+.count b{display:block;font-family:var(--display);font-weight:800;font-size:2.3rem;line-height:1}
+.count span{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
+.count-label{font-family:var(--display);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.9rem;margin-top:1.6rem;opacity:.85}
+.count-label + .count{margin-top:.6rem}
+
+.globe{position:relative;aspect-ratio:1;width:min(100%,540px);justify-self:center;align-self:start;margin-top:36px}
+.globe .disc{position:absolute;inset:0;border-radius:50%;overflow:hidden;isolation:isolate;background:radial-gradient(circle at 50% 45%,#fff 0,var(--snow) 60%,#DCE9F7 100%);box-shadow:0 30px 80px rgba(0,0,0,.35),inset 0 -20px 40px rgba(13,71,161,.12)}
+.globe .ring{position:absolute;inset:-18px;border-radius:50%;border:3px dashed rgba(128,214,247,.75);animation:spin 40s linear infinite}
+.globe .ring2{position:absolute;inset:-40px;border-radius:50%;border:1px solid rgba(255,255,255,.18)}
+.globe .skier{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.globe{pointer-events:none}.globe .snd{pointer-events:auto}
+.snd{position:absolute;left:4%;bottom:8%;z-index:3;width:52px;height:52px;border-radius:50%;border:0;background:var(--navy);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3);transition:transform .2s}
+.snd:hover{transform:scale(1.1)}.snd svg{width:24px;height:24px}.snd .w{display:none}.snd.on .w{display:inline}.snd.on .x{display:none}
+.std{display:inline-block;font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:1rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:.45em 1.1em;margin-bottom:1rem;color:#fff}
+.globe .badge{position:absolute;right:-4%;bottom:6%;width:120px;height:120px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;text-align:center;
+  font-family:var(--brush);font-size:1rem;line-height:1.1;transform:rotate(10deg);box-shadow:0 10px 30px rgba(0,0,0,.25);animation:wobble 4s ease-in-out infinite;z-index:2}
+.enter{opacity:0;animation:dropin 1.1s cubic-bezier(.2,1.3,.4,1) forwards}
+.enter.d1{animation-delay:.1s}.enter.d2{animation-delay:.25s}.enter.d3{animation-delay:.4s}.enter.d4{animation-delay:.55s}.enter.d5{animation-delay:.7s}
+.globe.enter{animation:skiin 1.4s cubic-bezier(.2,1.1,.3,1) .3s forwards}
+@keyframes dropin{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes skiin{from{opacity:0;transform:translate(30%,-25%) rotate(12deg) scale(.7)}to{opacity:1;transform:none}}
+@keyframes carve{0%,100%{transform:translate(0,0) rotate(-2deg)}50%{transform:translate(-3%,2%) rotate(3deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes wobble{0%,100%{transform:rotate(10deg) scale(1)}50%{transform:rotate(-4deg) scale(1.06)}}
+
+.mtn{position:absolute;left:0;right:0;bottom:-2px;width:100%;z-index:2;pointer-events:none}
+.mtn svg{display:block;width:100%;height:auto}
+.mtn.back{z-index:1}
+.scroll-hint{position:absolute;left:50%;bottom:26px;z-index:5;transform:translateX(-50%);color:var(--navy);font-family:var(--display);font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:.8rem;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none}
+.scroll-hint i{width:22px;height:34px;border:2px solid var(--navy);border-radius:12px;position:relative}
+.scroll-hint i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--navy);animation:sh 1.6s infinite}
+@keyframes sh{0%{opacity:1;transform:none}100%{opacity:0;transform:translateY(12px)}}
+
+@media (max-width:900px){
+  .hero{padding:110px 0 170px}
+  .hero .wrap{grid-template-columns:1fr;text-align:center}
+  .hero p.lead{margin-inline:auto}
+  .hero .cta,.count{justify-content:center}
+  .globe{width:min(86%,420px);order:-1;margin-top:10px}
+  .globe .badge{width:96px;height:96px;font-size:.85rem}
+  .hero .brush{font-size:1rem}
+  /* Handy: Video rechteckig, bildschirmfüllend */
+  .hero{padding-top:0;align-items:flex-start}
+  .hero .wrap{gap:28px}
+  .globe{order:-1;width:100vw;max-width:none;margin:0 calc(50% - 50vw);aspect-ratio:auto;height:100vh;height:100svh;justify-self:stretch}
+  .globe .ring,.globe .ring2{display:none}
+  .globe .disc{border-radius:0;box-shadow:none;background:var(--deep)}
+  .globe .skier{object-position:50% 50%}
+  .globe .disc::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(to bottom,rgba(8,44,102,0),var(--deep));pointer-events:none}
+  .globe .disc::before{content:"";position:absolute;inset:0 0 auto 0;height:120px;background:linear-gradient(to top,rgba(8,44,102,0),rgba(8,44,102,.55));z-index:1;pointer-events:none}
+  .globe .badge{right:16px;bottom:72px;transform:rotate(10deg)}
+  .globe .snd{left:16px;bottom:80px}
+  .globe.enter{animation:vfade 1s ease .1s forwards}
+  @keyframes vfade{from{opacity:0}to{opacity:1}}
+}
+
+
+/* Anmelden-Button */
+.signbtn{position:relative;overflow:hidden;isolation:isolate;gap:.5em;color:#fff;letter-spacing:.08em;
+  background:linear-gradient(180deg,#EC5A5F 0%,#D22027 52%,#B0161C 100%);border:2px solid #8E1015;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.65),inset 0 -3px 0 rgba(90,0,0,.3),0 4px 0 #7E0E12,0 10px 22px rgba(4,22,56,.35);
+  transition:transform .2s cubic-bezier(.3,1.6,.5,1),box-shadow .2s}
+.signbtn .ic{width:1.2em;height:1.2em;flex:none;transform:rotate(-8deg)}
+.signbtn .ch{width:.95em;height:.95em;flex:none;margin-left:-.1em;transition:transform .25s}
+.signbtn::after{content:"";position:absolute;inset:-20% auto -20% -60%;width:45%;z-index:-1;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-20deg);animation:shine 4.5s ease-in-out 1.5s infinite}
+@keyframes shine{0%,70%{left:-60%}100%{left:130%}}
+.signbtn:hover{transform:translateY(-2px) rotate(-1deg);box-shadow:inset 0 2px 0 rgba(255,255,255,.65),inset 0 -3px 0 rgba(90,0,0,.3),0 6px 0 #7E0E12,0 14px 28px rgba(4,22,56,.4)}
+.signbtn:hover .ch{transform:translateX(3px)}
+.signbtn:active{transform:translateY(3px);box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 1px 0 #7E0E12,0 4px 10px rgba(4,22,56,.3)}
+.signbtn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.nav ul a.signbtn,.nav ul a.signbtn:hover,.nav .signbtn:hover{color:#fff;opacity:1}
+@media (max-width:380px){.signbtn .ch{display:none}}
+/* Handy: kompakter Anmelden-Button direkt neben dem Menü-Symbol */
+@media (max-width:1100px){
+  .nav .mob{gap:8px}
+  .nav .signbtn.mcta{height:40px;padding:0 .85em;font-size:.8rem;letter-spacing:.06em;gap:.4em;border-width:1.5px;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.65),inset 0 -2px 0 rgba(90,0,0,.3),0 3px 0 #7E0E12,0 6px 14px rgba(4,22,56,.3)}
+  .nav .signbtn.mcta .ch{display:none}
+  .nav .signbtn.mcta .ic{width:1.05em;height:1.05em}
+  .nav .signbtn.mcta:hover{transform:translateY(-1px)}
+}
+@media (prefers-reduced-motion:reduce){.signbtn::after{animation:none;display:none}}
+/* MARQUEE */
+.marquee{background:var(--red);color:#fff;overflow:hidden;padding:16px 0;transform:rotate(-1.5deg);margin:-10px -20px 0;position:relative;z-index:6;box-shadow:0 8px 24px rgba(13,71,161,.15)}
+.marquee .track{display:flex;width:max-content;animation:mq 28s linear infinite}
+.marquee span{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:clamp(1.4rem,3vw,2.1rem);letter-spacing:.04em;padding-right:1.2em;white-space:nowrap;display:flex;align-items:center;gap:1.2em}
+.marquee span::after{content:"❄";font-size:.8em}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{position:relative;padding:110px 0}
+
+/* GLONNI */
+.about .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:center}
+.about .fig{position:relative;justify-self:center;width:min(100%,360px)}
+.about .fig::before{content:"";position:absolute;inset:12% -6% -2%;background:var(--ice);border-radius:50% 50% 46% 54%/60% 56% 44% 40%;z-index:-1;animation:blob 9s ease-in-out infinite}
+.about .fig img{animation:wave 2.8s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes wave{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2.5deg) translateY(-6px)}}
+@keyframes blob{0%,100%{border-radius:50% 50% 46% 54%/60% 56% 44% 40%}50%{border-radius:42% 58% 55% 45%/48% 62% 38% 52%}}
+.about p.big{font-size:1.3rem;margin:1.2rem 0 2rem;color:var(--muted)}
+.about p.big strong{color:var(--navy)}
+.traits{display:grid;gap:14px}
+.trait{display:flex;gap:16px;align-items:flex-start;background:#fff;border-radius:var(--r);padding:18px 20px;box-shadow:0 2px 0 #DCE6F3,0 10px 30px rgba(13,71,161,.06);transition:transform .25s}
+.trait:hover{transform:translateX(6px)}
+.ico{flex:none;width:52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center}
+.ico svg{width:26px;height:26px}
+.trait h3{font-size:1.35rem;margin-bottom:.15rem}
+.trait p{color:var(--muted);font-size:1rem}
+
+.wardrobe{margin-top:90px;text-align:center}
+.wardrobe h3{font-size:2rem}
+.wardrobe .sub{color:var(--muted);margin-top:.4rem}
+.lineup{display:flex;justify-content:center;align-items:flex-end;gap:clamp(6px,3vw,40px);margin-top:36px;flex-wrap:nowrap}
+.lineup figure{flex:1 1 0;max-width:170px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lineup img{animation:bob 2.4s ease-in-out infinite;transform-origin:50% 100%;filter:drop-shadow(0 12px 10px rgba(13,71,161,.15))}
+.lineup figure:nth-child(2) img{animation-delay:-.6s}.lineup figure:nth-child(3) img{animation-delay:-1.2s}.lineup figure:nth-child(4) img{animation-delay:-1.8s}
+.lineup figure.hop img{animation:hop .7s cubic-bezier(.3,1.5,.5,1)}
+.lineup figcaption{font-family:var(--display);font-weight:800;text-transform:uppercase;color:var(--navy);letter-spacing:.08em;margin-top:10px;font-size:clamp(.8rem,2vw,1.1rem)}
+@keyframes bob{0%,100%{transform:translateY(0) scaleY(1)}50%{transform:translateY(-8px) scaleY(1.01)}}
+@keyframes hop{0%{transform:none}35%{transform:translateY(-50px) rotate(-8deg)}60%{transform:translateY(0) scaleY(.9)}80%{transform:scaleY(1.04)}100%{transform:none}}
+@media (max-width:900px){.about .grid{grid-template-columns:1fr;gap:30px}.about .fig{width:min(70%,280px)}}
+
+/* FACTS */
+.facts{background:linear-gradient(180deg,var(--navy),var(--deep));color:#fff;overflow:hidden}
+.facts h2{color:#fff}
+.facts .kicker{color:var(--hl)}
+.facts .head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.facts .head p{max-width:28em;opacity:.85}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:50px}
+.card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:28px 24px;position:relative;overflow:hidden;transition:transform .3s,background .3s}
+.card:hover{transform:translateY(-6px) rotate(-.5deg);background:rgba(255,255,255,.12)}
+.card .q{font-family:var(--brush);color:var(--hl);font-size:1.5rem}
+.card .a{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:2rem;line-height:1;margin:.5rem 0 .6rem}
+.card p{opacity:.8;font-size:1rem}
+.card .num{position:absolute;right:14px;top:6px;font-family:var(--display);font-weight:800;font-size:5rem;opacity:.07;line-height:1}
+.facts .peek{position:absolute;right:4%;bottom:-6px;width:150px;animation:board 3.4s ease-in-out infinite}
+@keyframes board{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(-30px) rotate(-6deg)}}
+@media (max-width:980px){.cards{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.cards{grid-template-columns:1fr}.facts .peek{width:110px}}
+
+/* ABLAUF */
+.ablauf .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px}
+.ablauf .intro{position:sticky;top:110px;align-self:start}
+.ablauf .intro p{color:var(--muted);margin-top:1rem;font-size:1.15rem}
+.ablauf .note{font-size:.9rem;margin-top:1rem;color:var(--muted);font-style:italic}
+.course{position:relative;padding-left:90px}
+.course svg.path{position:absolute;left:0;top:0;width:90px;height:100%;overflow:visible}
+.course .rider{position:absolute;left:-4px;top:0;width:96px;z-index:3;transition:top .1s linear;pointer-events:none;filter:drop-shadow(0 8px 8px rgba(13,71,161,.25))}
+.step{position:relative;background:#fff;border-radius:var(--r);padding:24px 26px;margin-bottom:22px;box-shadow:0 2px 0 #DCE6F3,0 10px 30px rgba(13,71,161,.06)}
+.step::before{content:"";position:absolute;left:-52px;top:28px;width:18px;height:18px;border-radius:50%;background:var(--red);box-shadow:0 0 0 5px #fff,0 0 0 7px var(--navy)}
+.step:nth-child(even)::before{background:var(--blue)}
+.step time{font-family:var(--display);font-weight:800;font-size:1.9rem;color:var(--blue);line-height:1}
+.step h3{margin:.3rem 0 .3rem}
+.step p{color:var(--muted);font-size:1rem}
+.step.finish{background:var(--navy);color:#fff}
+.step.finish h3,.step.finish time{color:var(--hl)}
+.step.finish p{color:rgba(255,255,255,.85)}
+@media (max-width:900px){.ablauf .grid{grid-template-columns:1fr;gap:40px}.ablauf .intro{position:static}.course{padding-left:70px}.course svg.path{width:70px}.course .rider{width:76px;left:-6px}.step::before{left:-44px}}
+
+/* KONZEPT */
+.konzept{background:#EEF0F1;overflow:hidden}
+.konzept::before{content:"";position:absolute;left:-40px;top:-30px;width:min(55vw,520px);aspect-ratio:520/360;background:url(media/halftone-blau.svg) no-repeat 0 0/contain;opacity:.22;pointer-events:none}
+.konzept .wrap{position:relative}
+.konzept .mia{display:block;width:min(80%,420px);margin:1.4rem auto 0}
+.konzept .center{text-align:center;max-width:760px;margin:0 auto}
+.konzept .center p{color:var(--muted);font-size:1.2rem;margin-top:1rem}
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:56px}
+.pillar{background:#fff;border-radius:var(--r);padding:30px 24px;text-align:center;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.pillar:hover{transform:translateY(-8px)}
+.pillar .ico{margin:0 auto 18px;width:64px;height:64px;background:var(--red);color:#fff}
+.pillar .ico svg{width:32px;height:32px}
+.pillar p{color:var(--muted);font-size:1rem;margin-top:.5rem}
+@media (max-width:980px){.pillars{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.pillars{grid-template-columns:1fr}}
+
+/* GIVEAWAYS */
+.give{background:linear-gradient(180deg,var(--snow),var(--ice))}
+.give .grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px;align-items:center}
+.give .lead{font-size:1.2rem;color:var(--muted);margin:1rem 0 1.6rem}
+.phone{position:relative;justify-self:center;width:min(100%,320px);aspect-ratio:9/16;border-radius:36px;overflow:hidden;background:#0a2f6b;border:8px solid var(--navy);box-shadow:0 30px 60px rgba(13,71,161,.3);transform:rotate(-3deg)}
+.phone video{width:100%;height:100%;object-fit:cover;display:block}
+.phone .snd{left:auto;right:14px;bottom:14px}
+.goodies{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.goodies li{background:#fff;border-radius:16px;padding:14px 16px 14px 48px;position:relative;font-family:var(--display);font-weight:800;text-transform:uppercase;color:var(--navy);font-size:1.15rem;letter-spacing:.03em;box-shadow:0 2px 0 #DCE6F3}
+.goodies li::before{content:"★";position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--red);font-size:1.3rem}
+@media (max-width:900px){.give .grid{grid-template-columns:1fr;gap:40px}.phone{width:min(78%,300px)}}
+@media (max-width:420px){.goodies{grid-template-columns:1fr}}
+
+/* ANMELDUNG */
+.signup{background:linear-gradient(160deg,#1597E0 0%,var(--blue) 45%,#0A6BAA 100%);overflow:hidden;color:#fff;position:relative}
+.signup::before{content:"";position:absolute;right:-60px;top:-40px;width:min(70vw,620px);aspect-ratio:520/360;background:url(media/halftone-hell.svg) no-repeat 100% 0/contain;opacity:.35;transform:scaleX(-1);pointer-events:none}
+.signup .wrap{position:relative;z-index:1}
+.signup .btn-n{background:linear-gradient(180deg,#E5454B 0%,#D22027 52%,#AE151B 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -3px 0 rgba(90,0,0,.3),0 4px 0 #7E0E12,0 10px 22px rgba(4,22,56,.3)}
+.signup .btn-o-n{color:#fff;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 2.5px rgba(255,255,255,.85)}
+.signup .btn-o-n:hover{background:rgba(255,255,255,.22)}
+.signup .mia{width:min(100%,360px);margin:-.4rem 0 .4rem}
+.signup .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.signup h2{color:#fff;font-size:clamp(3rem,8vw,5.6rem)}
+.signup p{font-size:1.25rem;color:#fff;margin:1.2rem 0 2rem;max-width:30em}
+.signup .fig{position:relative;justify-self:center;width:min(100%,330px)}
+.signup .fig img{animation:cheer 1.8s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes cheer{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg) translateY(-8px)}75%{transform:rotate(3deg)}}
+.confetti{position:absolute;inset:0;pointer-events:none}
+.confetti i{position:absolute;width:10px;height:16px;border-radius:2px;opacity:0;animation:conf 3.2s linear infinite}
+@keyframes conf{0%{opacity:0;transform:translateY(-20px) rotate(0)}10%{opacity:1}100%{opacity:0;transform:translateY(340px) rotate(540deg)}}
+.signup .small{font-size:.95rem;margin-top:1rem;color:rgba(255,255,255,.85)}
+@media (max-width:820px){.signup .grid{grid-template-columns:1fr;text-align:center}.signup p{margin-inline:auto}.signup .fig{width:min(70%,260px);order:-1}}
+
+/* PARTNER */
+.partner .center{text-align:center}
+.partner .center p{color:var(--muted);margin:1rem auto 0;max-width:36em;font-size:1.15rem}
+.logos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+.logos div{aspect-ratio:3/2;border:2px dashed #BFD2EA;border-radius:18px;display:grid;place-items:center;color:#8AA3C4;font-family:var(--display);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:.95rem;transition:border-color .2s,color .2s,background .2s}
+.logos div:hover{border-color:var(--navy);color:var(--navy);background:#fff}
+@media (max-width:700px){.logos{grid-template-columns:1fr 1fr}}
+
+/* FOOTER */
+footer{background:var(--deep);color:#fff;padding:90px 0 40px;position:relative;overflow:hidden}
+footer::before{content:"";position:absolute;left:-30px;top:-20px;width:min(70vw,760px);aspect-ratio:900/160;background:url(media/halftone-band.svg) no-repeat 0 0/contain;opacity:.25;pointer-events:none}
+footer .wrap{position:relative}
+footer .mia{width:min(100%,380px);margin-top:1.2rem}
+footer .tags{margin-top:.4rem;font-family:var(--display);font-weight:600;letter-spacing:.12em;color:var(--hl);font-size:.95rem}
+@media (max-width:640px){footer .mia{margin:1rem auto 0}}
+footer .top{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
+footer .bye img{width:150px;animation:walk 1.2s ease-in-out infinite}
+@keyframes walk{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-6px)}}
+footer h2{color:#fff;font-size:clamp(2.4rem,6vw,4rem)}
+footer h2 em{font-style:normal;color:var(--hl)}
+footer .meta{margin-top:60px;padding-top:24px;border-top:1px solid rgba(255,255,255,.15);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:.95rem;opacity:.8}
+footer .meta a{text-decoration:none;white-space:nowrap}
+footer .meta>span:last-child{display:flex;flex-wrap:wrap;gap:6px 20px}
+@media (max-width:640px){footer .meta>span:last-child{justify-content:center}}
+footer .meta a:first-child{margin-left:0}
+footer .meta a:hover{color:var(--hl)}
+@media (max-width:640px){footer .top{grid-template-columns:1fr;text-align:center}footer .bye img{margin:0 auto;width:120px}footer .meta{justify-content:center;text-align:center}}
+
+@media (max-width:400px){
+  .logo{font-size:1.4rem}
+  .logo small{display:none}
+  .logo .crest,.nav.solid .logo .crest{width:40px;height:40px}
+  .mob{gap:8px}
+  .mcta{padding:.5em .9em;font-size:.82rem}
+  .burger{width:44px;height:44px}
+}
+@media (max-width:340px){.logo{font-size:1.35rem;gap:.3em}.logo .crest,.nav.solid .logo .crest{width:40px;height:40px}.nav .signbtn.mcta{padding:0 .7em}}
+/* REVEAL */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .enter,.rv{opacity:1!important;transform:none!important}
+  #snow{display:none}
+}
+/* SAVE THE DATE */
+.sdate{display:flex;align-items:center;gap:22px;margin-bottom:1.6rem}
+.cal{flex:none;width:118px;border-radius:18px;background:#fff;color:var(--navy);text-align:center;overflow:hidden;transform:rotate(-5deg);
+  box-shadow:0 12px 30px rgba(0,0,0,.3),0 6px 0 #C9D9EE;font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:1;position:relative}
+.cal::before,.cal::after{content:"";position:absolute;top:6px;width:10px;height:10px;border-radius:50%;background:var(--deep);opacity:.35}
+.cal::before{left:24px}.cal::after{right:24px}
+.cal .m{display:block;background:var(--red);padding:22px 0 8px;font-size:1.05rem;letter-spacing:.12em;color:#fff}
+.cal b{display:block;font-size:4.4rem;padding:6px 0 0;letter-spacing:-.02em}
+.cal .y{display:block;font-size:.85rem;letter-spacing:.16em;color:var(--muted);padding:2px 0 12px}
+.hero .cal{animation:calsw 5s ease-in-out infinite}
+@keyframes calsw{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(-1deg) translateY(-5px)}}
+.sd-txt{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.sd-k{font-family:var(--brush);color:var(--hl);font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1;transform:rotate(-2deg);text-shadow:0 3px 0 rgba(0,0,0,.18)}
+.sd-d{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(1.25rem,2.4vw,1.7rem);line-height:1.1}
+.sd-o{display:inline-flex;align-items:center;gap:.35em;margin-top:.3rem;font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(.95rem,1.6vw,1.15rem);color:var(--hl);text-decoration:none}
+.sd-o svg{width:1.15em;height:1.15em;flex:none;color:#fff}
+.sd-o:hover{text-decoration:underline}
+.addcal-btn{margin-top:10px;font-size:.95rem;padding:.6em 1.15em}
+.card.when{background:var(--red);color:#fff;border-color:var(--red)}
+.card.when:hover{background:#DD2C33}
+.card.when .q{color:#fff}.card.when p{opacity:.85}.card.when .num{opacity:.12}
+.calink{margin-top:14px;text-decoration:none;display:inline-flex;align-items:center;gap:.45em;border:0;cursor:pointer;background:var(--navy);color:#fff;font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.06em;font-size:.95rem;padding:.55em 1em;border-radius:999px;transition:transform .2s}
+.calink:hover{transform:translateY(-2px)}.calink svg{width:1.1em;height:1.1em}
+.btn-o-n{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 2.5px var(--navy);margin-left:10px}
+.calbox{margin:auto;border:0;border-radius:28px;padding:34px 28px 26px;width:min(440px,calc(100% - 28px));background:var(--snow);color:var(--ink);text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.4);overflow:visible}
+.calbox::backdrop{background:rgba(8,44,102,.7);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.calbox[open]{animation:popin .45s cubic-bezier(.2,1.3,.4,1)}
+@keyframes popin{from{opacity:0;transform:translateY(30px) scale(.92)}}
+.calbox .cal{margin:-80px auto 14px;width:104px}
+.calbox .cal b{font-size:3.8rem}
+.calbox .sd-k{display:block;font-size:1.9rem;color:var(--blue);text-shadow:none}
+.calbox h3{margin:.4rem 0 .3rem;font-size:1.7rem}
+.calbox p{color:var(--muted);font-size:1rem}
+.calbox .x{position:absolute;right:14px;top:12px;width:40px;height:40px;border-radius:50%;border:0;background:var(--ice);color:var(--navy);font-size:1.7rem;line-height:1;cursor:pointer}
+.calbox .opts{display:grid;gap:10px;margin:20px 0 14px}
+.calbox .opt{display:flex;align-items:center;gap:14px;text-decoration:none;background:#fff;border:2px solid #DCE6F3;border-radius:16px;padding:13px 16px;font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.05em;font-size:1.1rem;color:var(--navy);transition:border-color .2s,transform .2s}
+.calbox .opt:hover,.calbox .opt:focus-visible{border-color:var(--red);transform:translateX(4px)}
+.calbox .opt svg{width:26px;height:26px;flex:none}
+.calbox .hint{font-size:.85rem}
+@media (max-width:900px){.sdate{justify-content:center;text-align:left}}
+@media (max-width:420px){.sdate{gap:16px}.hero .cal{width:96px}.hero .cal b{font-size:3.6rem}.hero .cal .m{font-size:.9rem;padding-top:20px}.addcal-btn{font-size:.85rem}}
+@media (max-width:820px){.btn-o-n{margin:14px 0 0}}
+@media (prefers-reduced-motion:reduce){.hero .cal{animation:none}}
+/* Under-construction veil */
+.uc-veil{position:fixed;inset:0;z-index:9000;pointer-events:none;overflow:hidden;
+  background:none}
+.uc-veil .uc-mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-18deg);white-space:nowrap;text-align:center;
+  font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.08em;line-height:.95;
+  font-size:clamp(3rem,11vw,10rem);color:rgba(13,71,161,.07);-webkit-text-stroke:2px rgba(13,71,161,.10)}
+.uc-veil .uc-mark small{display:block;font-family:var(--brush);text-transform:none;letter-spacing:0;font-size:.42em;-webkit-text-stroke:0;color:rgba(13,71,161,.10)}
+.uc-tape{position:fixed;right:-70px;bottom:44px;z-index:9001;pointer-events:none;transform:rotate(-35deg);width:340px;text-align:center;
+  padding:9px 0;font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:.95rem;color:var(--ink);
+  background:repeating-linear-gradient(-45deg,var(--red) 0 18px,#FFD75E 18px 36px);border-top:4px solid var(--ink);border-bottom:4px solid var(--ink);
+  box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.uc-tape span{background:var(--red);padding:2px 10px;color:#fff}
+@media (max-width:600px){.uc-tape{right:-88px;bottom:30px;font-size:.78rem;width:300px}}
+
+
+/* GELÄNDEPLAN (eingebettet) */
+.plan{background:linear-gradient(180deg,var(--snow),#EEF0F1)}
+.plan .center{text-align:center;max-width:760px;margin:0 auto}
+.plan .center p{color:var(--muted);font-size:1.15rem;margin-top:1rem}
+.planframe{margin-top:44px;border-radius:28px;overflow:hidden;background:var(--deep);box-shadow:0 2px 0 #DCE6F3,0 24px 60px rgba(13,59,122,.25);height:min(86vh,820px);height:min(86svh,820px)}
+.planframe iframe{display:block;width:100%;height:100%;border:0}
+@media (max-width:760px){.planframe{width:calc(100% + 24px);margin-left:-12px;border-radius:20px;height:76svh;margin-top:30px}}
+
+/* ORGA TEAM */
+.team{background:var(--snow)}
+.team .center{text-align:center;max-width:760px;margin:0 auto}
+.team .center p{color:var(--muted);font-size:1.15rem;margin-top:1rem}
+.members{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px;margin-top:56px}
+.member{background:#fff;border-radius:var(--r,22px);padding:30px 20px 26px;text-align:center;box-shadow:0 2px 0 #DCE6F3,0 10px 30px rgba(13,71,161,.06);transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.member:hover{transform:translateY(-8px) rotate(-.6deg)}
+.avatar{width:128px;height:128px;margin:0 auto 18px;border-radius:50%;background:var(--ice);border:3px dashed #BFD2EA;display:grid;place-items:center;overflow:hidden;position:relative}
+.avatar svg{width:64%;height:64%;color:#A9C1E0;margin-top:14%}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.member:nth-child(odd) .avatar{border-color:#F2A7AA}
+.member h3{font-size:1.45rem}
+.member .role{font-family:var(--brush);color:var(--blue);font-size:1.05rem;margin-top:.35rem;line-height:1.2}
+.member p{color:var(--muted);font-size:.95rem;margin-top:.6rem}
+.member.ph h3,.member.ph .role{opacity:.55}
+.join{margin-top:70px;background:var(--red);color:#fff;border-radius:28px;padding:40px 34px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;transform:rotate(-.6deg)}
+.join h3{font-size:clamp(1.8rem,4vw,2.4rem);color:#fff}
+.join p{color:#fff;opacity:.95;margin-top:.4rem;max-width:32em}
+@media (max-width:640px){.join{text-align:center;justify-content:center}}
+
+
+/* ANFAHRT / GOOGLE MAPS (Zwei-Klick) */
+.anfahrt{margin-top:48px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 2px 0 #DCE6F3,0 18px 44px rgba(13,59,122,.14)}
+.an-txt{padding:40px 36px}
+.an-txt h3{font-size:clamp(1.8rem,3.2vw,2.5rem);color:var(--navy);margin:.3rem 0 .8rem}
+.an-txt address{font-style:normal;font-weight:600;color:var(--ink);line-height:1.5}
+.an-txt p{color:var(--muted);margin:.8rem 0 1.4rem}
+.an-map{position:relative;min-height:380px;background:#DDE6EE url(media/halftone-blau.svg) no-repeat 0 0/70% auto}
+.an-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.an-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
+.an-ph>svg{width:54px;height:54px;color:var(--red);filter:drop-shadow(0 4px 0 rgba(0,0,0,.12))}
+.an-ph small{max-width:30em;color:var(--ink);font-size:.85rem;line-height:1.45}
+.an-ph small a{color:var(--navy)}
+@media (max-width:760px){.anfahrt{grid-template-columns:1fr}.an-txt{padding:30px 24px;text-align:center}.an-map{min-height:320px}}
+
+@media (max-width:1240px){.nav ul{gap:16px}.nav ul a{letter-spacing:.05em;font-size:.95rem}}
+.nav-adv::before{content:"★";color:var(--hl);margin-right:.3em}
+/* ===== Einheitlicher Button-Stil (wie „Anmelden“) ===== */
+.btn-n{border-color:#084F7E}
+.btn{position:relative;overflow:hidden;isolation:isolate;border:2px solid rgba(16,35,63,.9);letter-spacing:.07em}
+.btn::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:45%;z-index:-1;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:btnshine 5s ease-in-out 2s infinite}
+@keyframes btnshine{0%,72%{left:-60%}100%{left:130%}}
+.signbtn{border-color:#8E1015}
+.btn-y{border-color:#8E1015;background:linear-gradient(180deg,#EC5A5F 0%,#D22027 52%,#B0161C 100%);color:#fff;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.65),inset 0 -3px 0 rgba(90,0,0,.3),0 4px 0 #7E0E12,0 10px 22px rgba(4,22,56,.25)}
+.btn-n{background:linear-gradient(180deg,#2E97DE 0%,#0E88D3 52%,#0A6BAA 100%);color:#fff;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.2),0 4px 0 #084F7E,0 10px 22px rgba(4,22,56,.25)}
+.btn-n::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent)}
+.btn-o,.btn-l{background:linear-gradient(180deg,#FFFFFF 0%,#F1F5FB 55%,#DCE6F3 100%);color:#195996;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.9),inset 0 -3px 0 rgba(13,71,161,.12),0 4px 0 #8FA6C6,0 10px 22px rgba(4,22,56,.2)}
+.btn-y:hover,.btn-n:hover,.btn-o:hover,.btn-l:hover{transform:translateY(-2px) rotate(-1deg)}
+.btn-y:hover{box-shadow:inset 0 2px 0 rgba(255,255,255,.65),inset 0 -3px 0 rgba(90,0,0,.3),0 6px 0 #7E0E12,0 14px 28px rgba(4,22,56,.3)}
+.btn-n:hover{box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 0 rgba(0,0,0,.2),0 6px 0 #084F7E,0 14px 28px rgba(4,22,56,.3)}
+.btn-o:hover,.btn-l:hover{box-shadow:inset 0 2px 0 rgba(255,255,255,.9),inset 0 -3px 0 rgba(13,71,161,.12),0 6px 0 #8FA6C6,0 14px 28px rgba(4,22,56,.25)}
+.btn-y:active,.btn-n:active,.btn-o:active,.btn-l:active{transform:translateY(3px);filter:brightness(.97)}
+.btn-y:active{box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 1px 0 #7E0E12,0 4px 10px rgba(4,22,56,.25)}
+.btn-n:active{box-shadow:inset 0 2px 0 rgba(255,255,255,.3),0 1px 0 #084F7E,0 4px 10px rgba(4,22,56,.25)}
+.btn-o:active,.btn-l:active{box-shadow:inset 0 2px 0 rgba(255,255,255,.9),0 1px 0 #8FA6C6,0 4px 10px rgba(4,22,56,.2)}
+.nav ul a.btn-y,.nav ul a.btn-y:hover{color:#fff;opacity:1}
+@media (prefers-reduced-motion:reduce){.btn::after{animation:none;display:none}}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Glonni Cup – WSV Glonn, zum Seitenanfang"><span class="crest"><img src="media/wsv-wappen.png" alt="WSV Glonn Wappen" width="235" height="234" decoding="async" fetchpriority="high"></span><span class="lt">GLONNI</span> <small>WSV<br>GLONN</small></a>
+    <ul>
+      <li><a href="#glonni">Glonni</a></li>
+      <li><a href="#cup">Der Cup</a></li>
+      <li><a href="#ablauf">Ablauf</a></li>
+      <li><a href="#gelaendeplan">Geländeplan</a></li>
+      <li><a href="#orga-team">ORGA Team</a></li>
+      <li><a class="nav-adv" href="adventskalender.html">Adventskalender</a></li>
+      <li><a class="btn signbtn" href="#anmeldung"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l2 3v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6z"/><circle cx="8.5" cy="6.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="6.5" r=".6" fill="currentColor"/><path d="M10.5 12.5l1.8-1.5V17"/></svg><span>Anmelden</span><svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></li>
+    </ul>
+    <div class="mob">
+      <a class="btn signbtn mcta" href="#anmeldung"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l2 3v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6z"/><circle cx="8.5" cy="6.5" r=".6" fill="currentColor"/><circle cx="15.5" cy="6.5" r=".6" fill="currentColor"/><path d="M10.5 12.5l1.8-1.5V17"/></svg><span>Anmelden</span><svg class="ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+      <button class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</nav>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-in">
+    <a href="#glonni">Glonni</a>
+    <a href="#cup">Der Cup</a>
+    <a href="#ablauf">Ablauf</a>
+    <a href="#gelaendeplan">Geländeplan</a>
+    <a href="#orga-team">ORGA Team</a>
+    <a href="#partner">Partner</a>
+    <a href="adventskalender.html">Adventskalender</a>
+    <a class="btn btn-y" href="#anmeldung">Jetzt anmelden</a>
+  </div>
+  <img class="mglonni" src="media/img/mglonni-6f1c02f1.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+</div>
+
+<header class="hero" id="top">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <div class="sdate enter d1">
+        <div class="cal" aria-hidden="true"><span class="m">Januar</span><b>17</b><span class="y">So · 2027</span></div>
+        <div class="sd-txt">
+          <span class="sd-k">Save the Date!</span>
+          <span class="sd-d">Sonntag, 17. Januar 2027</span>
+          <a class="sd-o" href="#anfahrt"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Skilift Tenneladen · Niederau (Tirol)</a>
+          <button class="btn btn-y addcal-btn" type="button" data-addcal><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 13.5v5M9.5 16h5"/></svg>In meinen Kalender</button>
+        </div>
+      </div>
+      <h1 class="enter d2"><span>Glonni</span><span class="l2">Cup</span></h1>
+      <div class="brush enter d3">Das Zwergerl-Skirennen des WSV Glonn</div>
+      <p class="lead enter d4">Ein kleiner Kobold, ein großer Traum und jede Menge Spaß im Schnee. Für unsere Pistenheldinnen und Pistenhelden von U4 bis U10.</p>
+            <div class="count-label enter d4" id="countLabel">Noch bis zum Glonni Cup</div>
+      <div class="count enter d5" id="countdown" data-date="2027-01-17T10:00:00+01:00" aria-live="off">
+        <div><b data-u="d">00</b><span>Tage</span></div>
+        <div><b data-u="h">00</b><span>Std</span></div>
+        <div><b data-u="m">00</b><span>Min</span></div>
+        <div><b data-u="s">00</b><span>Sek</span></div>
+      </div>
+      <div class="cta enter d5">
+        <a class="btn btn-y" href="#anmeldung">Jetzt dabei sein
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-o" href="#glonni">Wer ist Glonni?</a>
+      </div>
+    </div>
+    <div class="globe enter" aria-hidden="true">
+      <div class="ring2"></div><div class="ring"></div>
+      <div class="disc"><video class="skier" id="heroVid" src="media/glonni-ski.mp4" poster="media/img/herovid-e13a5da3.webp" autoplay muted loop playsinline preload="auto"></video></div>
+      <button class="snd" data-v="heroVid" aria-label="Ton an"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="x" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/><path class="w" d="M16 8.5c1.6 1.8 1.6 5.2 0 7M18.5 6c3 3.2 3 8.8 0 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg></button>
+      <div class="badge">Spaß<br>statt<br>Druck!</div>
+    </div>
+  </div>
+
+  <div class="mtn back" data-par="0.15"><svg viewBox="0 0 1440 320" preserveAspectRatio="none"><path fill="#3F7FD6" fill-opacity=".55" d="M0 220 L120 120 L210 170 L330 60 L450 160 L560 100 L680 190 L800 80 L930 170 L1040 110 L1160 180 L1290 70 L1440 160 V320 H0Z"/><path fill="#fff" fill-opacity=".5" d="M330 60 L300 88 L318 84 L332 96 L348 82 L362 90 Z M800 80 L772 106 L790 102 L804 112 L820 100 L832 106 Z M1290 70 L1262 96 L1280 92 L1294 104 L1310 92 L1322 98 Z"/></svg></div>
+  <div class="mtn" data-par="0.06"><svg viewBox="0 0 1440 220" preserveAspectRatio="none"><path fill="#CFE2F7" d="M0 150 C180 90 300 130 420 100 C560 64 660 120 800 96 C960 70 1060 130 1200 100 C1320 76 1390 96 1440 90 V220 H0Z"/><path fill="#F7FAFD" d="M0 190 C200 150 360 175 560 160 C760 145 900 180 1100 165 C1260 153 1360 170 1440 160 V220 H0Z"/></svg></div>
+  <a class="scroll-hint" href="#glonni" aria-label="Weiter nach unten"><i></i></a>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Save the Date: 17.01.2027</span><span>Klein starten</span><span>Groß werden</span><span>Gemeinsam gewinnen</span><span>Gemeinschaft statt Konkurrenz</span><span>#MiaSanGlonner</span>
+    <span>Save the Date: 17.01.2027</span><span>Klein starten</span><span>Groß werden</span><span>Gemeinsam gewinnen</span><span>Gemeinschaft statt Konkurrenz</span><span>#MiaSanGlonner</span>
+  </div>
+</div>
+
+<section class="about" id="glonni">
+  <div class="wrap">
+    <div class="grid">
+      <div class="fig rv"><img src="media/img/fig-d90cc17c.webp" alt="Glonni schwenkt die Fahne des WSV Glonn" width="300" height="552" loading="lazy" decoding="async"></div>
+      <div>
+        <span class="kicker rv">Unser Maskottchen</span>
+        <h2 class="rv d1">Servus, ich bin Glonni!</h2>
+        <p class="big rv d2">Der fröhliche <strong>Bergkobold vom WSV Glonn</strong> und Botschafter für Spaß, Mut und Teamgeist. Beim Glonni Cup steht er am Start, feuert an der Strecke an und wartet mit einem High Five im Ziel.</p>
+        <div class="traits">
+          <div class="trait rv"><div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 6l-3.75 5 2.85 3.8-1.6 1.2C9.81 13.75 7 10 7 10l-6 8h22L14 6z"/></svg></div><div><h3>Heimatverbunden</h3><p>Glonni liebt die Berge, den Schnee und seinen Verein.</p></div></div>
+          <div class="trait rv d1"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></div><div><h3>Mutig & neugierig</h3><p>Er probiert gern Neues aus und feuert alle Kinder an.</p></div></div>
+          <div class="trait rv d2"><div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="9" r="2.3"/><circle cx="19" cy="9" r="2.3"/><path d="M12 11c-3.3 0-6 2-6 4.5V18h12v-2.5C18 13 15.3 11 12 11zM5 12.5c-2.2 0-4 1.4-4 3.2V18h3.5v-2.5c0-1 .3-2 .9-3zM19 12.5c2.2 0 4 1.4 4 3.2V18h-3.5v-2.5c0-1-.3-2-.9-3z"/></svg></div><div><h3>Gemeinschaft</h3><p>Für Glonni zählt nicht nur der Sieg, sondern das Miteinander.</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wardrobe">
+      <h3 class="rv">Glonni ist immer passend angezogen</h3>
+      <p class="sub rv d1">Tipp mal drauf!</p>
+      <div class="lineup">
+        <figure class="rv"><img src="media/img/mglonni-6f1c02f1.webp" alt="Glonni Classic" width="254" height="528" loading="lazy" decoding="async"><figcaption>Classic</figcaption></figure>
+        <figure class="rv d1"><img src="media/img/rv-ec63af10.webp" alt="Glonni mit Skibrille" width="246" height="526" loading="lazy" decoding="async"><figcaption>Mit Brille</figcaption></figure>
+        <figure class="rv d2"><img src="media/img/rv-d6d48df7.webp" alt="Glonni mit Skihelm" width="276" height="512" loading="lazy" decoding="async"><figcaption>Mit Helm</figcaption></figure>
+        <figure class="rv d3"><img src="media/img/rv-c0046d3a.webp" alt="Glonni zwinkert" width="244" height="524" loading="lazy" decoding="async"><figcaption>Cool</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="facts" id="cup">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="kicker rv">Auf einen Blick</span><h2 class="rv d1">Der Glonni Cup</h2></div>
+      <p class="rv d2">Hier stehen nicht Bestzeiten und Leistungsdruck im Mittelpunkt, sondern strahlende Kinderaugen, erste Rennerfahrungen und die Freude am Skisport.</p>
+    </div>
+    <div class="cards">
+      <div class="card rv"><span class="num">1</span><div class="q">Wer?</div><div class="a">U4 – U10</div><p>Alle kleinen Pistenheldinnen und Pistenhelden, vom ersten Schwung bis zum Nachwuchs-Ass.</p></div>
+      <div class="card rv d1"><span class="num">2</span><div class="q">Was?</div><div class="a">Rennen + Spaßparcours</div><p>Kurzer Kurs, faire Bedingungen und Wellen, Tore und Überraschungen.</p></div>
+            <div class="card rv d2"><span class="num">3</span><div class="q">Wo?</div><div class="a">Niederau</div><p>Am Skilift Tenneladen beim Restaurant Tennladen, Grafenweg 312, 6314 Wildschönau-Niederau (Tirol).</p><a class="calink" href="https://www.google.com/maps/dir/?api=1&amp;destination=Restaurant+Tennladen,+Grafenweg+312,+6314+Wildsch%C3%B6nau" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Route planen</a></div>
+      <div class="card when rv d3"><span class="num">4</span><div class="q">Wann?</div><div class="a" id="dateText">So, 17. Jan 2027</div><p>Termin vormerken! Mit Siegerehrung und Familienprogramm.</p><button class="calink" type="button" data-addcal><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 13.5v5M9.5 16h5"/></svg>In den Kalender</button></div>
+    </div>
+  </div>
+  <img class="peek" src="media/img/peek-4994229c.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+</section>
+
+<section class="ablauf" id="ablauf">
+  <div class="wrap">
+    <div class="grid">
+      <div class="intro">
+        <span class="kicker rv">Der Renntag</span>
+        <h2 class="rv d1">Vom Start bis ins Ziel</h2>
+        <p class="rv d2">Scroll mit und fahr mit Glonni durch den Tag. Zwischen Warm-up und Siegerehrung bleibt viel Zeit für Musik, Hüpfburg und Tombola.</p>
+        <p class="note rv d3">Beispielablauf, die genauen Zeiten folgen.</p>
+      </div>
+      <div class="course" id="course">
+        <svg class="path" aria-hidden="true" preserveAspectRatio="none" id="coursePath"></svg>
+        <img class="rider" id="rider" src="media/img/rider-362ac28f.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        <div class="step rv"><time>08:30</time><h3>Anmeldung & Warm-up</h3><p>Startnummer abholen und mit Glonni aufwärmen.</p></div>
+        <div class="step rv"><time>09:30</time><h3>Besichtigung</h3><p>Gemeinsam die Strecke anschauen und Tore zählen.</p></div>
+        <div class="step rv"><time>10:00</time><h3>Rennstart</h3><p>Los geht's! Familie und Freunde feuern an der Strecke an.</p></div>
+        <div class="step rv"><time>12:30</time><h3>Siegerehrung</h3><p>Medaille und Urkunde für jedes Kind, überreicht von Glonni.</p></div>
+        <div class="step finish rv"><time>13:00</time><h3>Kinderprogramm & Ausklang</h3><p>Maskottchen-Treff, Musik, Hüpfburg, Tombola und vieles mehr.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="plan" id="gelaendeplan">
+  <div class="wrap">
+    <div class="center">
+      <span class="kicker rv">Vor Ort in Niederau</span>
+      <h2 class="rv d1">Geländeplan</h2>
+      <p class="rv d2">Start, Rennpiste, Ziel, Lifte, Parkplatz, Verpflegung und Kinderprogramm am Skilift Tenneladen. Zoomt hinein und tippt auf eine Stecknadel.</p>
+    </div>
+    <div class="planframe rv d2">
+      <iframe src="karte.html?embed=1" title="Geländeplan Glonni Cup 2027 am Skilift Tenneladen" loading="lazy"></iframe>
+    </div>
+    <div class="anfahrt rv" id="anfahrt">
+      <div class="an-txt">
+        <span class="kicker">Anfahrt</span>
+        <h3>Skilift Tenneladen<br>in Niederau</h3>
+        <address>Grafenweg 312 (beim Restaurant Tennladen)<br>6314 Wildschönau-Niederau, Tirol</address>
+        <p>Parkplatz direkt an der Talstation des Arenalifts. Anfahrt über die Inntalautobahn, Ausfahrt Wörgl-Ost, dann Richtung Wildschönau.</p>
+        <a class="btn btn-n" href="https://www.google.com/maps/dir/?api=1&amp;destination=Restaurant+Tennladen,+Grafenweg+312,+6314+Wildsch%C3%B6nau" target="_blank" rel="noopener">Route planen</a>
+      </div>
+      <div class="an-map" id="anMap">
+        <div class="an-ph">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+          <button class="btn btn-y" type="button" id="anLoad">Google-Karte laden</button>
+          <small>Beim Laden werden Daten (z. B. Ihre IP-Adresse) an Google übertragen. Mehr in der <a href="datenschutz.html#maps">Datenschutzerklärung</a>.</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="konzept">
+  <div class="wrap">
+    <div class="center">
+      <span class="kicker rv">Unser Konzept</span>
+      <h2 class="rv d1">Ein Rennen.<br>100 % Kind.</h2>
+      <p class="rv d2">Mit dem Glonni Cup wecken wir Begeisterung, stärken unseren Verein und legen den Grundstein für die nächsten Skitalente.</p>
+      <img class="mia rv d2" src="media/mia-san-glonner-rot.png" alt="Mia san Glonner!" width="527" height="100">
+    </div>
+    <div class="pillars">
+      <div class="pillar rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9.5h.01M15 9.5h.01"/></svg></div><h3>Spaß statt Druck</h3><p>Kurze Strecke, faire Bedingungen und für jedes Kind ein Lächeln im Ziel.</p></div>
+      <div class="pillar rv d1"><div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg></div><h3>Gemeinschaft statt Konkurrenz</h3><p>Wir feiern jede Fahrt, die erste genauso wie die schnellste.</p></div>
+      <div class="pillar rv d2"><div class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21l-1.4-1.3C5.4 15 2 12 2 8.4 2 5.4 4.4 3 7.4 3c1.7 0 3.4.8 4.6 2.1C13.2 3.8 14.9 3 16.6 3 19.6 3 22 5.4 22 8.4c0 3.6-3.4 6.6-8.6 11.3z"/></svg></div><h3>Familien-Event</h3><p>Ein Tag für alle mit Musik, Verpflegung und Rahmenprogramm.</p></div>
+      <div class="pillar rv d3"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V12M12 12C12 7 8 4 4 4c0 5 3 8 8 8zM12 15c0-4 3-7 8-7 0 4-3 7-8 7z"/></svg></div><h3>Nachwuchs fördern</h3><p>Spielerisch begeistern und die Skitalente von morgen entdecken.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Giveaways vorerst ausgeblendet: zum Einblenden hidden und style entfernen -->
+<section class="give" id="giveaways" hidden style="display:none">
+  <div class="wrap">
+    <div class="grid">
+      <div class="phone rv">
+        <video id="giveVid" data-src="media/glonni-giveaways.mp4" poster="media/img/givevid-5ccf6699.webp" muted loop playsinline preload="none"></video>
+        <button class="snd" data-v="giveVid" aria-label="Ton an"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="x" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/><path class="w" d="M16 8.5c1.6 1.8 1.6 5.2 0 7M18.5 6c3 3.2 3 8.8 0 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"/></svg></button>
+      </div>
+      <div>
+        <span class="kicker rv">Glonni Giveaways</span>
+        <h2 class="rv d1">Hol dir die coolen Glonni-Sachen!</h2>
+        <p class="lead rv d2">Wer beim Glonni Cup mitfährt, geht nicht mit leeren Händen nach Hause. Glonni hat seinen Rucksack schon gepackt:</p>
+        <ul class="goodies">
+          <li class="rv">Glonni-Mütze</li><li class="rv d1">Sammelkarten</li><li class="rv d2">T-Shirt</li>
+          <li class="rv">Schlüsselanhänger</li><li class="rv d1">Trinkflasche</li><li class="rv d2">Glonni-Cup-Medaille</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="signup" id="anmeldung">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <span class="kicker rv" style="color:var(--hl)">Anmeldung</span>
+        <h2 class="rv d1">Ab auf die Piste!</h2>
+        <img class="mia rv d1" src="media/mia-san-glonner-weiss.png" alt="Mia san Glonner!" width="527" height="100">
+        <p class="rv d2">Termin vormerken, Ski wachsen und Vorfreude starten! Die Anmeldung öffnet bald. Schreib uns schon jetzt, dann melden wir uns, sobald es losgeht.</p>
+        <!-- TODO: E-Mail-Adresse prüfen -->
+        <a class="btn btn-n rv d3" href="mailto:info@glonni.de?subject=Glonni%20Cup%20%E2%80%93%20Anmeldung">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          info@glonni.de</a>
+        <button class="btn btn-o-n rv d3" type="button" data-addcal><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 13.5v5M9.5 16h5"/></svg>Termin speichern</button>
+        <p class="small rv d3">Teilnahme für Kinder der Jahrgänge U4 bis U10.</p>
+      </div>
+      <div class="fig rv">
+        <div class="confetti" id="confetti"></div>
+        <img src="media/img/confetti-7554419c.webp" alt="Glonni mit Siegerpokal" width="312" height="374" loading="lazy" decoding="async">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="team" id="orga-team">
+  <div class="wrap">
+    <div class="center">
+      <span class="kicker rv">Die Menschen hinter dem Zwergerl-Skirennen</span>
+      <h2 class="rv d1">ORGA Team</h2>
+      <p class="rv d2">Damit unsere Pistenheldinnen und Pistenhelden von U4 bis U10 einen unvergesslichen Renntag erleben, packt ein engagiertes Team aus dem WSV Glonn mit an. Hier stellen wir euch bald alle mit Namen, Foto und Aufgabe vor.</p>
+    </div>
+
+    <!--
+      Pro Person eine <article class="member">-Karte ausfüllen:
+        - Foto: im .avatar das <svg> durch <img src="media/NAME.jpg" alt="NAME"> ersetzen
+        - Name in <h3>, Aufgabe in .role, kurzer Satz in <p>
+        - Wenn die Karte ausgefüllt ist, die Klasse "ph" entfernen.
+    -->
+    <div class="members">
+      <article class="member ph rv"><div class="avatar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7" r="5"/><path d="M2 24c0-6 4.5-10 10-10s10 4 10 10z"/></svg></div><h3>Name folgt</h3><div class="role">Rennleitung</div><p>Kurzer Satz zur Person folgt.</p></article>
+      <article class="member ph rv d1"><div class="avatar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7" r="5"/><path d="M2 24c0-6 4.5-10 10-10s10 4 10 10z"/></svg></div><h3>Name folgt</h3><div class="role">Organisation</div><p>Kurzer Satz zur Person folgt.</p></article>
+      <article class="member ph rv d2"><div class="avatar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7" r="5"/><path d="M2 24c0-6 4.5-10 10-10s10 4 10 10z"/></svg></div><h3>Name folgt</h3><div class="role">Anmeldung &amp; Startnummern</div><p>Kurzer Satz zur Person folgt.</p></article>
+      <article class="member ph rv d3"><div class="avatar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7" r="5"/><path d="M2 24c0-6 4.5-10 10-10s10 4 10 10z"/></svg></div><h3>Name folgt</h3><div class="role">Strecke &amp; Kurssetzung</div><p>Kurzer Satz zur Person folgt.</p></article>
+      <article class="member ph rv"><div class="avatar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7" r="5"/><path d="M2 24c0-6 4.5-10 10-10s10 4 10 10z"/></svg></div><h3>Name folgt</h3><div class="role">Zeitnahme</div><p>Kurzer Satz zur Person folgt.</p></article>
+      <article class="member ph rv d1"><div class="avatar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7" r="5"/><path d="M2 24c0-6 4.5-10 10-10s10 4 10 10z"/></svg></div><h3>Name folgt</h3><div class="role">Siegerehrung &amp; Giveaways</div><p>Kurzer Satz zur Person folgt.</p></article>
+      <article class="member ph rv d2"><div class="avatar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7" r="5"/><path d="M2 24c0-6 4.5-10 10-10s10 4 10 10z"/></svg></div><h3>Name folgt</h3><div class="role">Partner &amp; Sponsoring</div><p>Kurzer Satz zur Person folgt.</p></article>
+      <article class="member ph rv d3"><div class="avatar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7" r="5"/><path d="M2 24c0-6 4.5-10 10-10s10 4 10 10z"/></svg></div><h3>Name folgt</h3><div class="role">Verpflegung</div><p>Kurzer Satz zur Person folgt.</p></article>
+      <article class="member ph rv"><div class="avatar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7" r="5"/><path d="M2 24c0-6 4.5-10 10-10s10 4 10 10z"/></svg></div><h3>Name folgt</h3><div class="role">Helferkoordination</div><p>Kurzer Satz zur Person folgt.</p></article>
+      <article class="member ph rv d1"><div class="avatar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7" r="5"/><path d="M2 24c0-6 4.5-10 10-10s10 4 10 10z"/></svg></div><h3>Name folgt</h3><div class="role">Social Media &amp; Fotos</div><p>Kurzer Satz zur Person folgt.</p></article>
+    </div>
+
+    <div class="join rv">
+      <div>
+        <h3>Lust mitzuhelfen?</h3>
+        <p>Am Renntag freuen wir uns über jede helfende Hand – an der Strecke, bei der Startnummernausgabe oder an der Siegerehrung.</p>
+      </div>
+      <a class="btn btn-n" href="mailto:info@glonni.de?subject=Helfen%20beim%20Glonni%20Cup">Melde dich bei uns</a>
+    </div>
+  </div>
+</section>
+
+<section class="partner" id="partner">
+  <div class="wrap">
+    <div class="center">
+      <span class="kicker rv">Partner & Unterstützer</span>
+      <h2 class="rv d1">Gemeinsam stark</h2>
+      <p class="rv d2">Ohne Helfer und Partner geht's nicht. Sie möchten den Glonni Cup unterstützen? Wir freuen uns auf Ihre Nachricht.</p>
+    </div>
+    <div class="logos">
+      <div class="rv">Ihr Logo</div><div class="rv d1">Ihr Logo</div><div class="rv d2">Ihr Logo</div><div class="rv d3">Ihr Logo</div>
+    </div>
+    <div class="center" style="margin-top:36px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center"><a class="btn btn-y rv" href="gelaende.html">Werbeflächen auf der Karte ansehen</a><a class="btn btn-n rv d1" href="mailto:info@glonni.de?subject=Partner%20Glonni%20Cup">Partner werden</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div class="bye"><img src="media/img/bye-5453c973.webp" alt="Glonni von hinten mit WSV-Glonn-Jacke" width="278" height="398" loading="lazy" decoding="async"></div>
+      <div>
+        <h2>Glonni freut sich<br><em>auf euch!</em></h2>
+        <p style="opacity:.8;margin-top:1rem;font-size:1.15rem">Ein kleiner Kobold. Ein großer Traum.<br>Eine starke Gemeinschaft.<br>Gemeinsam auf der Piste.<br>Gemeinsam in die Zukunft.</p>
+        <img class="mia" src="media/mia-san-glonner-weiss.png" alt="Mia san Glonner!" width="527" height="100">
+        <p class="tags">#GlonniCup #WSVGlonn #MiaSanGlonner</p>
+      </div>
+    </div>
+    <div class="meta">
+      <span>© <span id="yr">2026</span> WSV Glonn · Glonni Cup</span>
+      <!-- TODO: Impressum & Datenschutz verlinken -->
+      <span><a href="#gelaendeplan">Geländeplan</a><a href="#orga-team">ORGA Team</a><a href="adventskalender.html">Adventskalender</a><a href="gelaende.html">Sponsoring</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></span>
+    </div>
+  </div>
+</footer>
+
+<dialog class="calbox" id="calbox" aria-labelledby="calTitle">
+  <form method="dialog"><button class="x" aria-label="Schließen">&times;</button></form>
+  <div class="cal" aria-hidden="true"><span class="m">Januar</span><b>17</b><span class="y">So · 2027</span></div>
+  <span class="sd-k">Save the Date!</span>
+  <h3 id="calTitle">Glonni Cup 2027 in deinen Kalender</h3>
+  <p>Sonntag, 17. Januar 2027 · ca. 08:30 – 14:00 Uhr</p>
+  <div class="opts">
+    <a class="opt" id="calApple" href="glonni-cup-2027.ics"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.1-1.2 2.9-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.4-.9-2.4-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>Apple Kalender / iPhone</a>
+    <a class="opt" id="calGoogle" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22 12.2c0-.7-.1-1.4-.2-2H12v3.9h5.6a4.8 4.8 0 0 1-2.1 3.1v2.6h3.4c2-1.8 3.1-4.5 3.1-7.6z"/><path fill="#34A853" d="M12 22.5c2.8 0 5.2-.9 6.9-2.5l-3.4-2.6c-.9.6-2.1 1-3.5 1-2.7 0-5-1.8-5.8-4.3H2.7v2.7a10.5 10.5 0 0 0 9.3 5.7z"/><path fill="#FBBC05" d="M6.2 14.1a6.3 6.3 0 0 1 0-4V7.4H2.7a10.5 10.5 0 0 0 0 9.4z"/><path fill="#EA4335" d="M12 5.7c1.5 0 2.9.5 4 1.6l3-3A10.5 10.5 0 0 0 2.7 7.4l3.5 2.7C7 7.5 9.3 5.7 12 5.7z"/></svg>Google Kalender</a>
+    <a class="opt" id="calOutlook" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3" fill="#0A64C8"/><circle cx="9" cy="12" r="3.6" fill="none" stroke="#fff" stroke-width="2"/><path d="M14 8.5h5M14 12h5M14 15.5h5" stroke="#fff" stroke-width="1.6"/></svg>Outlook</a>
+    <a class="opt" href="glonni-cup-2027.ics" download="glonni-cup-2027.ics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Andere (.ics-Datei)</a>
+  </div>
+  <p class="hint">Genaue Zeiten und Ort folgen. Wir erinnern dich einen Tag vorher.</p>
+</dialog>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+
+  // Google Maps erst nach Klick laden (Datenschutz)
+  var anL=document.getElementById('anLoad');
+  if(anL) anL.addEventListener('click',function(){
+    var m=document.getElementById('anMap');
+    m.innerHTML='<iframe title="Google Maps: Skilift Tenneladen, Niederau" src="https://maps.google.com/maps?q=Restaurant+Tennladen,+Grafenweg+312,+6314+Wildsch%C3%B6nau&z=15&output=embed" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>';
+  });
+  // Beim Öffnen immer ganz oben starten (kein gemerkter Scroll-Stand, kein Sprung zu #anker)
+  if('scrollRestoration' in history) history.scrollRestoration='manual';
+  // Ausnahme: Links von anderen Seiten auf einen Abschnitt (z. B. index.html#orga-team)
+  var jump=null; try{ if(location.hash.length>1) jump=document.getElementById(decodeURIComponent(location.hash.slice(1))); }catch(e){}
+  function toTop(){
+    if(location.hash) history.replaceState(null,'',location.pathname+location.search);
+    if(jump){ var y=jump.getBoundingClientRect().top+window.pageYOffset-70; window.scrollTo({top:y,left:0,behavior:'instant'}); return; }
+    window.scrollTo({top:0,left:0,behavior:'instant'});
+  }
+  toTop();
+  window.addEventListener('load',toTop);
+  window.addEventListener('pageshow',function(e){if(e.persisted)toTop()});
+
+  // Nav
+  var nav=document.getElementById('nav');
+  function onNav(){nav.classList.toggle('solid',window.scrollY>40)}
+  onNav();
+
+  // Countdown
+  var cd=document.getElementById('countdown'), target=new Date(cd.dataset.date).getTime();
+  var u={}; cd.querySelectorAll('b').forEach(function(b){u[b.dataset.u]=b});
+  function pad(n){return (n<10?'0':'')+n}
+  function tick(){
+    var t=Math.max(0,target-Date.now());
+    if(t===0){document.getElementById('countLabel').textContent='Das Rennen läuft!';}
+    u.d.textContent=Math.floor(t/864e5); u.h.textContent=pad(Math.floor(t/36e5)%24);
+    u.m.textContent=pad(Math.floor(t/6e4)%60); u.s.textContent=pad(Math.floor(t/1e3)%60);
+  }
+  tick(); setInterval(tick,1000);
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  // Snow
+  var cv=document.getElementById('snow'), ctx=cv.getContext('2d'), flakes=[], W, H, dpr=Math.min(window.devicePixelRatio||1,2), heroVisible=true;
+  function size(){W=cv.offsetWidth;H=cv.offsetHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    var n=Math.round(Math.min(220,W*H/7000)); flakes=[];
+    for(var i=0;i<n;i++)flakes.push(mk(true));}
+  function mk(any){var r=Math.random();return{x:Math.random()*W,y:any?Math.random()*H:-10,r:r<.7?1+Math.random()*1.6:2.4+Math.random()*2.6,
+    s:.4+Math.random()*1.1,w:Math.random()*6.28,ws:.005+Math.random()*.02,o:.45+Math.random()*.55}}
+  var wind=0, mx=0;
+  window.addEventListener('pointermove',function(e){mx=(e.clientX/window.innerWidth-.5)*2},{passive:true});
+  function draw(){
+    if(heroVisible){
+      ctx.clearRect(0,0,W,H); wind+=(mx*.8-wind)*.02;
+      for(var i=0;i<flakes.length;i++){var f=flakes[i];
+        f.w+=f.ws; f.y+=f.s*(f.r/2+.5); f.x+=Math.sin(f.w)*.5+wind*f.r*.3;
+        if(f.y>H+10||f.x<-20||f.x>W+20){flakes[i]=mk(false);flakes[i].x=Math.random()*W;continue}
+        ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fillStyle='rgba(255,255,255,'+f.o+')';ctx.fill();}
+    }
+    requestAnimationFrame(draw);
+  }
+  if(!reduce){size();draw();window.addEventListener('resize',size);
+    new IntersectionObserver(function(e){heroVisible=e[0].isIntersecting}).observe(document.querySelector('.hero'));}
+
+  // Reveal
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+
+  // Lineup hop
+  document.querySelectorAll('.lineup figure').forEach(function(f){
+    f.addEventListener('click',function(){f.classList.remove('hop');void f.offsetWidth;f.classList.add('hop')});
+    f.addEventListener('mouseenter',function(){f.classList.remove('hop');void f.offsetWidth;f.classList.add('hop')});
+    f.querySelector('img').addEventListener('animationend',function(){f.classList.remove('hop')});
+  });
+
+  // Slalom course + rider
+  var course=document.getElementById('course'), svg=document.getElementById('coursePath'), rider=document.getElementById('rider'), pathEl, len=0;
+  function buildCourse(){
+    var h=course.offsetHeight, w=svg.getBoundingClientRect().width, cx=w*0.42, amp=w*0.28, seg=110, d='M'+cx+' 0';
+    for(var y=0,k=0;y<h;y+=seg,k++){var x=cx+(k%2?-amp:amp);d+=' Q'+x+' '+(y+seg/2)+' '+cx+' '+(y+seg);}
+    var gates='';
+    course.querySelectorAll('.step').forEach(function(s,i){var y=s.offsetTop+37;gates+='<g transform="translate('+(w-14)+' '+(y-30)+')"><rect x="0" y="0" width="3" height="34" fill="#195996"/><path d="M3 2h16v12H3z" fill="'+(i%2?'#D22027':'#0E88D3')+'"/></g>'});
+    svg.setAttribute('viewBox','0 0 '+w+' '+h);
+    svg.innerHTML='<path d="'+d+'" fill="none" stroke="#DCE6F3" stroke-width="10" stroke-linecap="round"/><path id="trail" d="'+d+'" fill="none" stroke="#0E88D3" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>'+gates;
+    pathEl=svg.querySelector('#trail'); len=pathEl.getTotalLength();
+    pathEl.style.strokeDasharray=len; pathEl.style.strokeDashoffset=len;
+    onScroll();
+  }
+  function onScroll(){
+    onNav();
+    if(pathEl){
+      var r=course.getBoundingClientRect(), vh=window.innerHeight;
+      var p=Math.min(1,Math.max(0,(vh*0.55-r.top)/(r.height-60)));
+      pathEl.style.strokeDashoffset=len*(1-p);
+      var pt=pathEl.getPointAtLength(len*p), sw=svg.getBoundingClientRect().width/(svg.viewBox.baseVal.width||1);
+      var ahead=pathEl.getPointAtLength(Math.min(len,len*p+8));
+      var ang=Math.atan2(ahead.x-pt.x,ahead.y-pt.y)*-18;
+      rider.style.top=(pt.y-rider.offsetHeight*0.75)+'px';
+      rider.style.left=(pt.x*sw-rider.offsetWidth/2)+'px';
+      rider.style.transform='rotate('+Math.max(-14,Math.min(14,ang))+'deg)';
+    }
+    // mountains parallax
+    document.querySelectorAll('[data-par]').forEach(function(m){m.style.transform='translateY('+(window.scrollY*parseFloat(m.dataset.par))+'px)'});
+  }
+  window.addEventListener('scroll',function(){requestAnimationFrame(onScroll)},{passive:true});
+  window.addEventListener('resize',buildCourse);
+  window.addEventListener('load',buildCourse); buildCourse();
+
+  // Handy-Menü
+  var burger=document.getElementById('burger'), menu=document.getElementById('menu');
+  function setMenu(open){
+    nav.classList.toggle('open',open); menu.classList.toggle('open',open);
+    burger.setAttribute('aria-expanded',open); burger.setAttribute('aria-label',open?'Menü schließen':'Menü öffnen');
+    menu.setAttribute('aria-hidden',!open); document.documentElement.style.overflow=open?'hidden':'';
+  }
+  burger.addEventListener('click',function(){setMenu(!menu.classList.contains('open'))});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+  window.addEventListener('resize',function(){if(window.innerWidth>1100)setMenu(false)});
+
+  // Video: Ton läuft standardmäßig mit, Button schaltet ihn aus (und wieder an)
+  var gv=document.getElementById('giveVid'), hv=document.getElementById('heroVid');
+  if(gv&&gv.dataset.src&&!gv.closest('section').hidden)gv.src=gv.dataset.src;
+  var vids=[hv,gv].filter(Boolean), userOff={}, vis={};
+  function setBtn(v){var b=document.querySelector('.snd[data-v="'+v.id+'"]');if(b){b.classList.toggle('on',!v.muted);b.setAttribute('aria-label',v.muted?'Ton an':'Ton aus')}}
+  function canPlay(v){return !(v===hv&&reduce)}
+  function muteVid(v){if(!v.muted){v.muted=true}setBtn(v)}
+  // Versucht ein sichtbares Video mit Ton abzuspielen; blockiert der Browser das, läuft es stumm weiter
+  function withSound(v){
+    if(userOff[v.id]||!vis[v.id]||document.hidden)return;
+    vids.forEach(function(o){if(o!==v)muteVid(o)});
+    v.muted=false; setBtn(v);
+    if(v.paused&&!canPlay(v))return;
+    var p=v.play();
+    if(p&&p.catch)p.catch(function(){v.muted=true;setBtn(v);if(canPlay(v))v.play().catch(function(){})});
+  }
+  function refresh(){var t=vids.filter(function(v){return vis[v.id]&&!userOff[v.id]}).pop();if(t)withSound(t)}
+  document.querySelectorAll('.snd').forEach(function(b){b.addEventListener('click',function(){
+    var v=document.getElementById(b.dataset.v);
+    if(v.muted){userOff[v.id]=false;vis[v.id]=true;withSound(v)}else{userOff[v.id]=true;muteVid(v)}
+  })});
+  // Sichtbar: abspielen mit Ton; nicht mehr sichtbar: stumm (Giveaway-Video pausiert)
+  var vObs=new IntersectionObserver(function(es){es.forEach(function(e){
+    var v=e.target, on=e.isIntersecting&&e.intersectionRatio>=.3;
+    if(on===!!vis[v.id])return; vis[v.id]=on;
+    if(on){if(userOff[v.id]){if(canPlay(v))v.play().catch(function(){})}else withSound(v)}else{muteVid(v);if(v===gv)v.pause();refresh()}
+  })},{threshold:[0,.3]});
+  vids.forEach(function(v){vObs.observe(v)});
+  if(reduce&&hv){hv.pause()}
+  // Blockiert der Browser Ton ohne Interaktion, wird er bei der ersten Berührung/Taste eingeschaltet
+  function unlock(e){if(e.target.closest&&e.target.closest('.snd'))return;if(vids.some(function(v){return vis[v.id]&&!userOff[v.id]&&v.muted}))refresh()}
+  ['pointerdown','touchend','keydown'].forEach(function(t){document.addEventListener(t,unlock,true)});
+  document.addEventListener('visibilitychange',function(){if(document.hidden){vids.forEach(muteVid)}else{refresh()}});
+
+  // Kalender
+  var ev={t:'Glonni Cup 2027 – Zwergerl-Skirennen des WSV Glonn',
+    d:'Das Zwergerl-Skirennen des WSV Glonn für Kinder U4 bis U10. Spaß statt Druck!\n\nAnmeldung & Warm-up ab ca. 08:30 Uhr, Rennstart ca. 10:00 Uhr, danach Siegerehrung und Familienprogramm. Die genauen Zeiten und der Austragungsort folgen.\n\nInfos: '+location.origin+'/\nKontakt: info@glonni.de'};
+  var E=encodeURIComponent;
+  document.getElementById('calGoogle').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+E(ev.t)+'&dates=20270117T073000Z/20270117T130000Z&details='+E(ev.d)+'&ctz=Europe/Berlin';
+  document.getElementById('calOutlook').href='https://outlook.live.com/calendar/0/action/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject='+E(ev.t)+'&startdt='+E('2027-01-17T08:30:00+01:00')+'&enddt='+E('2027-01-17T14:00:00+01:00')+'&body='+E(ev.d);
+  var calbox=document.getElementById('calbox');
+  document.querySelectorAll('[data-addcal]').forEach(function(b){b.addEventListener('click',function(){
+    if(calbox.showModal){calbox.showModal()}else{location.href='glonni-cup-2027.ics'}
+  })});
+  calbox.addEventListener('click',function(e){if(e.target===calbox)calbox.close()});
+  calbox.querySelectorAll('.opt').forEach(function(a){a.addEventListener('click',function(){setTimeout(function(){calbox.close()},300)})});
+
+  // Confetti
+  if(!reduce){var c=document.getElementById('confetti'),cols=['#195996','#0E88D3','#0E88D3','#ffffff','#D22027'];
+    for(var i=0;i<18;i++){var e=document.createElement('i');e.style.left=(Math.random()*100)+'%';e.style.background=cols[i%cols.length];
+      e.style.animationDelay=(Math.random()*3.2)+'s';e.style.animationDuration=(2.6+Math.random()*1.6)+'s';c.appendChild(e)}}
+})();
+</script>
+</body>
+</html>
