@@ -8,12 +8,35 @@ jobs:
     steps:
       - name: DNS und Antwort prüfen
         run: |
-          sleep 60
+          sleep 45
           for t in A AAAA; do echo "glonni.de $t: $(dig +short glonni.de $t | tr '\n' ' ')"; done
           echo "www.glonni.de: $(dig +short www.glonni.de | tr '\n' ' ')"
-          echo "Nameserver-Sicht (ns1076.ui-dns.de): $(dig +short glonni.de A @ns1076.ui-dns.de | tr '\n' ' ')"
           for u in http://glonni.de/ https://glonni.de/ http://www.glonni.de/ https://www.glonni.de/; do
-            echo "-- $u"; curl -4 -s -o /dev/null -D - --max-time 20 "$u" | grep -iE '^(HTTP|server|location)' || echo "keine Antwort / Zertifikat noch nicht fertig"
+            echo "-- $u"; curl -4 -s -o /dev/null -D - --max-time 20 "$u" | grep -iE '^(HTTP|server|location|strict)' || echo "keine Antwort / Zertifikat noch nicht fertig"
           done
-          F='erstes byte %{time_starttransfer}s | gesamt %{time_total}s | %{http_code} via %{remote_ip}\n'
-          for n in 1 2 3; do curl -4 -s -o /dev/null --max-time 20 -w "$F" http://glonni.de/; done
+          echo "-- Zertifikat"; echo | timeout 10 openssl s_client -connect glonni.de:443 -servername glonni.de 2>/dev/null | openssl x509 -noout -subject -issuer -enddate 2>/dev/null || echo "noch kein Zertifikat"
+      - name: Alle Seiten und verlinkten Dateien prüfen
+        run: |
+          B=http://glonni.de
+          curl -s -k --max-time 10 -o /dev/null https://glonni.de/ && B=https://glonni.de
+          echo "Basis: $B"
+          pages="/ /index.html /gelaende.html /karte.html?embed=1 /adventskalender.html /impressum.html /datenschutz.html /orga-team.html /orga-team /gibt-es-nicht.html /glonni-cup-2027.ics"
+          fail=0
+          for p in $pages; do
+            r=$(curl -s -o /tmp/p.html -w "%{http_code} %{content_type} %{size_download}B %{time_total}s" --max-time 20 "$B$p")
+            echo "$p -> $r"
+          done
+          : > /tmp/refs
+          for p in / /gelaende.html /karte.html /adventskalender.html /impressum.html /datenschutz.html; do
+            curl -s --max-time 20 "$B$p" | grep -oE '(src|href|poster|data-src)="[^"#][^"]*"|url\([^)]*\)' | sed -E 's/^(src|href|poster|data-src)="//; s/"$//; s/^url\(//; s/\)$//; s/^["'"'"']//; s/["'"'"']$//' >> /tmp/refs
+          done
+          sort -u /tmp/refs | grep -vE '^(https?:|mailto:|tel:|data:|javascript:|#|//)' | sed 's#^\./##' > /tmp/local
+          echo "== $(wc -l < /tmp/local) interne Verweise =="
+          while read r; do
+            case "$r" in /*) u="$B$r";; *) u="$B/$r";; esac
+            c=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 "$u")
+            [ "$c" = 200 ] || { echo "FEHLT $c $r"; fail=1; }
+          done < /tmp/local
+          echo "fonts.css Verweise:"; curl -s "$B/assets/fonts.css" | grep -oE 'url\([^)]*\)' | sed -E 's/url\(//; s/\)//' | while read f; do c=$(curl -s -o /dev/null -w "%{http_code}" "$B/assets/$f"); [ "$c" = 200 ] || echo "FEHLT $c assets/$f"; done
+          echo "Externe Links:"; sort -u /tmp/refs | grep -E '^https?:' | grep -v glonni.de
+          [ $fail = 0 ] && echo "ALLES OK"
