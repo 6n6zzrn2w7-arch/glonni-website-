@@ -18,7 +18,7 @@ jobs:
       - name: Alle Seiten und verlinkten Dateien prüfen
         run: |
           B=http://glonni.de
-          curl -s -k --max-time 10 -o /dev/null https://glonni.de/ && B=https://glonni.de
+          curl -s --max-time 10 -o /dev/null https://glonni.de/ && B=https://glonni.de
           echo "Basis: $B"
           pages="/ /index.html /gelaende.html /karte.html?embed=1 /adventskalender.html /impressum.html /datenschutz.html /orga-team.html /orga-team /gibt-es-nicht.html /glonni-cup-2027.ics"
           fail=0
