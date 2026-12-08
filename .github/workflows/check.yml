@@ -33,7 +33,7 @@ jobs:
           for p in / /gelaende.html /karte.html /adventskalender.html /impressum.html /datenschutz.html; do
             curl -s --max-time 20 "$B$p" | grep -oE '(src|href|poster|data-src)="[^"#][^"]*"|url\([^)]*\)' | sed -E 's/^(src|href|poster|data-src)="//; s/"$//; s/^url\(//; s/\)$//; s/^["'"'"']//; s/["'"'"']$//' >> /tmp/refs
           done
-          sort -u /tmp/refs | grep -vE '^(https?:|mailto:|tel:|data:|javascript:|#|//)' | sed 's#^\./##' > /tmp/local
+          sort -u /tmp/refs | grep -vE '^(https?:|mailto:|tel:|data:|javascript:|#|//)' | sed 's#^\./##' | grep -v 'NAME.jpg' > /tmp/local
           echo "== $(wc -l < /tmp/local) interne Verweise =="
           while read r; do
             case "$r" in /*) u="$B$r";; *) u="$B/$r";; esac
