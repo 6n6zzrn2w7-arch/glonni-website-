@@ -140,6 +140,10 @@ footer .meta a:hover{color:var(--hl)}
 .btn-o:active,.btn-l:active{box-shadow:inset 0 2px 0 rgba(255,255,255,.9),0 1px 0 #8FA6C6,0 4px 10px rgba(4,22,56,.2)}
 .nav ul a.btn-y,.nav ul a.btn-y:hover{color:#fff;opacity:1}
 @media (prefers-reduced-motion:reduce){.btn::after{animation:none;display:none}}
+
+/* Startseite-Button: auf allen Unterseiten gleich, immer einzeilig */
+.nav .wrap{flex-wrap:nowrap}.logo{min-width:0}.nav .btn{white-space:nowrap;flex:none;font-size:.95rem;padding:.6em 1.2em;line-height:1.2}
+@media (max-width:420px){.logo{font-size:1.4rem}.logo small{display:none}.nav .btn{font-size:.82rem;padding:.5em .9em}}
 </style>
 <style>
 .legal{padding:50px 0 90px}
