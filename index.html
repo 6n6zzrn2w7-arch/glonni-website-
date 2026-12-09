@@ -255,8 +255,9 @@ section{position:relative;padding:110px 0}
 .card .a{font-family:var(--display);font-weight:800;text-transform:uppercase;font-size:2rem;line-height:1;margin:.5rem 0 .6rem}
 .card p{opacity:.8;font-size:1rem}
 .card .num{position:absolute;right:14px;top:6px;font-family:var(--display);font-weight:800;font-size:5rem;opacity:.07;line-height:1}
-.facts .peek{position:absolute;right:1%;bottom:-6px;width:96px;animation:board 3.4s ease-in-out infinite}
-@keyframes board{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(-30px) rotate(-6deg)}}
+.facts .peek{position:absolute;left:0;bottom:-6px;width:96px;animation:glide 16s ease-in-out infinite;will-change:transform}
+@keyframes glide{0%{transform:translateX(2vw) scaleX(1) rotate(0)}12%{transform:translateX(calc(12vw)) scaleX(1) rotate(5deg)}36%{transform:translateX(calc(75vw - 80%)) scaleX(1) rotate(5deg)}48%{transform:translateX(calc(98vw - 100%)) scaleX(1) rotate(0)}50%{transform:translateX(calc(98vw - 100%)) scaleX(-1) rotate(0)}62%{transform:translateX(calc(88vw - 100%)) scaleX(-1) rotate(5deg)}86%{transform:translateX(calc(25vw - 20%)) scaleX(-1) rotate(5deg)}98%{transform:translateX(2vw) scaleX(-1) rotate(0)}100%{transform:translateX(2vw) scaleX(1) rotate(0)}}
+@media (prefers-reduced-motion:reduce){.facts .peek{animation:none;left:auto;right:1%}}
 @media (max-width:980px){.cards{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.cards{grid-template-columns:1fr}.facts .peek{width:78px}}
 
@@ -267,7 +268,7 @@ section{position:relative;padding:110px 0}
 .ablauf .note{font-size:.9rem;margin-top:1rem;color:var(--muted);font-style:italic}
 .course{position:relative;padding-left:90px}
 .course svg.path{position:absolute;left:0;top:0;width:90px;height:100%;overflow:visible}
-.course .rider{position:absolute;left:-4px;top:0;width:96px;z-index:3;transition:top .1s linear;pointer-events:none;filter:drop-shadow(0 8px 8px rgba(13,71,161,.25))}
+.course .rider{position:absolute;left:-4px;top:0;width:96px;z-index:3;transform-origin:50% 80%;transition:top .1s linear,left .1s linear,transform .18s ease-out;pointer-events:none;filter:drop-shadow(0 8px 8px rgba(13,71,161,.25))}
 .step{position:relative;background:#fff;border-radius:var(--r);padding:24px 26px;margin-bottom:22px;box-shadow:0 2px 0 #DCE6F3,0 10px 30px rgba(13,71,161,.06)}
 .step::before{content:"";position:absolute;left:-52px;top:28px;width:18px;height:18px;border-radius:50%;background:var(--red);box-shadow:0 0 0 5px #fff,0 0 0 7px var(--navy)}
 .step:nth-child(even)::before{background:var(--blue)}
@@ -911,10 +912,16 @@ footer .meta a:hover{color:var(--hl)}
   // Slalom course + rider
   var course=document.getElementById('course'), svg=document.getElementById('coursePath'), rider=document.getElementById('rider'), pathEl, len=0;
   function buildCourse(){
-    var h=course.offsetHeight, w=svg.getBoundingClientRect().width, cx=w*0.42, amp=w*0.28, seg=110, d='M'+cx+' 0';
-    for(var y=0,k=0;y<h;y+=seg,k++){var x=cx+(k%2?-amp:amp);d+=' Q'+x+' '+(y+seg/2)+' '+cx+' '+(y+seg);}
+    var h=course.offsetHeight, w=svg.getBoundingClientRect().width, steps=course.querySelectorAll('.step');
+    if(!steps.length)return;
+    // Tore = die Punkte an den Stationen; die Linie führt abwechselnd links und rechts um jedes Tor
+    var bl=parseFloat(getComputedStyle(steps[0],'::before').left)||-52, cx=w+bl+9, off=Math.min(26,cx-8,w-cx+4);
+    var pts=[[cx-off*0.5,0]];
+    steps.forEach(function(st,i){pts.push([cx+(i%2?off:-off),st.offsetTop+37])});
+    pts.push([cx,h]);
+    var d='M'+pts[0][0]+' '+pts[0][1];
+    for(var k=1;k<pts.length;k++){var a=pts[k-1],b=pts[k],my=(a[1]+b[1])/2;d+=' C'+a[0]+' '+my+' '+b[0]+' '+my+' '+b[0]+' '+b[1];}
     var gates='';
-    course.querySelectorAll('.step').forEach(function(s,i){var y=s.offsetTop+37;gates+='<g transform="translate('+(w-14)+' '+(y-30)+')"><rect x="0" y="0" width="3" height="34" fill="#195996"/><path d="M3 2h16v12H3z" fill="'+(i%2?'#D22027':'#0E88D3')+'"/></g>'});
     svg.setAttribute('viewBox','0 0 '+w+' '+h);
     svg.innerHTML='<path d="'+d+'" fill="none" stroke="#DCE6F3" stroke-width="10" stroke-linecap="round"/><path id="trail" d="'+d+'" fill="none" stroke="#0E88D3" stroke-width="4" stroke-dasharray="2 10" stroke-linecap="round"/>'+gates;
     pathEl=svg.querySelector('#trail'); len=pathEl.getTotalLength();
@@ -928,11 +935,11 @@ footer .meta a:hover{color:var(--hl)}
       var p=Math.min(1,Math.max(0,(vh*0.55-r.top)/(r.height-60)));
       pathEl.style.strokeDashoffset=len*(1-p);
       var pt=pathEl.getPointAtLength(len*p), sw=svg.getBoundingClientRect().width/(svg.viewBox.baseVal.width||1);
-      var ahead=pathEl.getPointAtLength(Math.min(len,len*p+8));
-      var ang=Math.atan2(ahead.x-pt.x,ahead.y-pt.y)*-18;
+      var q0=pathEl.getPointAtLength(Math.max(0,len*p-10)), q1=pathEl.getPointAtLength(Math.min(len,len*p+10));
+      var ang=Math.atan2(q1.x-q0.x,q1.y-q0.y)*-180/Math.PI*0.9;
       rider.style.top=(pt.y-rider.offsetHeight*0.75)+'px';
       rider.style.left=(pt.x*sw-rider.offsetWidth/2)+'px';
-      rider.style.transform='rotate('+Math.max(-14,Math.min(14,ang))+'deg)';
+      rider.style.transform='rotate('+Math.max(-30,Math.min(30,ang))+'deg)';
     }
     // mountains parallax
     document.querySelectorAll('[data-par]').forEach(function(m){m.style.transform='translateY('+(window.scrollY*parseFloat(m.dataset.par))+'px)'});
