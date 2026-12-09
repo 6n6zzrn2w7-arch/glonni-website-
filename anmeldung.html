@@ -371,7 +371,7 @@ footer .meta a:hover{color:var(--hl)}
 <script>
 (function(){
   // Freischaltung: live=true erst, wenn Backend und Gläubiger-ID stehen
-  var GC={live:false, api:'https://anmeldung.glonni.de/api/anmelden.php', glaeubigerId:''};
+  var GC={live:/[?&]test=1(&|$)/.test(location.search), api:'https://anmeldung.glonni.de/api/anmelden.php', glaeubigerId:'DE50ZZZ00000168334'};
   if(window.GC_TEST)for(var kx in window.GC_TEST)GC[kx]=window.GC_TEST[kx];
   var PREIS=15, kids=document.getElementById('kids'), tpl=document.getElementById('kidtpl'), form=document.getElementById('regform');
   var eur=function(n){return n.toFixed(2).replace('.',',')+' €'};
@@ -456,7 +456,7 @@ footer .meta a:hover{color:var(--hl)}
   form.addEventListener('change',function(e){var f=e.target.closest('.f,.chk');if(f)f.classList.remove('bad')});
   document.getElementById('back').addEventListener('click',function(){show(1)});
   if(GC.glaeubigerId)document.getElementById('glid').textContent=GC.glaeubigerId;
-  if(GC.live){document.getElementById('payhint').hidden=true;var pv=document.querySelector('.preview');if(pv)pv.hidden=true}
+  if(GC.live){document.getElementById('payhint').hidden=true;var pv=document.querySelector('.preview');if(pv)pv.innerHTML='<strong>Testmodus:</strong> Diese Anmeldung wird wirklich gespeichert und per E-Mail bestätigt. Testeinträge bitte danach in der Verwaltung löschen.'}
   form.elements.iban.addEventListener('input',function(){document.getElementById('ibanerr').hidden=true});
   form.elements.iban.addEventListener('blur',function(){var i=ibanOk(this.value);if(i)this.value=i.replace(/(.{4})/g,'$1 ').trim()});
   var paybtn=document.getElementById('paybtn'), busy=false;
