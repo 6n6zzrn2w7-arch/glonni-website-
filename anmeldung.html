@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anmeldung – 1. Glonni Cup · WSV Glonn e.V.</title>
-<meta name="robots" content="noindex">
 <meta name="description" content="Anmeldung zum 1. Glonni Cup, dem Kinder-Skirennen des WSV Glonn e.V. am 17. Januar 2027.">
 <meta name="theme-color" content="#195996">
 <meta property="og:title" content="Anmeldung – 1. Glonni Cup">
@@ -242,7 +241,7 @@ footer .meta a:hover{color:var(--hl)}
 </header>
 
 <main class="legal reg"><div class="wrap">
-<div class="preview" role="note"><strong>Vorschau:</strong> Die Anmeldung ist noch nicht geöffnet. Diese Seite zeigt den geplanten Ablauf. Es werden keine Daten gespeichert oder übertragen.</div>
+<div class="preview" role="note" id="zuhinweis" hidden><strong>Der Meldeschluss ist vorbei.</strong> Nachmeldungen sind am Renntag bis 09:00 Uhr vor Ort im Zielbereich möglich (17 € je Kind).</div>
 
 <ol class="steps" aria-label="Fortschritt">
   <li class="on" id="st1"><i>1</i>Daten eingeben</li>
@@ -271,7 +270,7 @@ footer .meta a:hover{color:var(--hl)}
   <div class="card">
     <h2>Einverständnis</h2>
     <label class="chk"><input type="checkbox" name="okAus" required><span>Ich habe die <a href="glonni-cup-ausschreibung.pdf" target="_blank" rel="noopener">Ausschreibung (PDF)</a> gelesen und erkenne sie an, insbesondere die Abschnitte zu Haftung, Versicherung und Helmpflicht. Die Teilnahme erfolgt auf eigene Gefahr. *</span></label>
-    <label class="chk"><input type="checkbox" name="okDs" required><span>Ich willige ein, dass der WSV Glonn e.V. die Anmeldedaten für die Durchführung und Auswertung des Rennens verarbeitet, Vor- und Nachname, Jahrgang, Verein und Zeit in Start- und Ergebnislisten veröffentlicht (auch auf glonni.de) und mich nach dem Rennen per E-Mail kontaktieren darf. Die Einwilligung zur Kontaktaufnahme kann ich jederzeit per E-Mail an info@glonni.de widerrufen. Mehr dazu in der <a href="datenschutz.html" target="_blank" rel="noopener">Datenschutzerklärung</a>. *</span></label>
+    <label class="chk"><input type="checkbox" name="okDs" required><span>Ich willige ein, dass der WSV Glonn e.V. die Anmeldedaten für die Durchführung und Auswertung des Rennens verarbeitet, Vor- und Nachname, Jahrgang, Verein und Zeit in Start- und Ergebnislisten veröffentlicht (auch auf glonni.de) und mich nach dem Rennen per E-Mail kontaktieren darf. Die Einwilligung zur Kontaktaufnahme kann ich jederzeit per E-Mail an info@glonni.de widerrufen. Mehr dazu in der <a href="datenschutz.html#anmeldung" target="_blank" rel="noopener">Datenschutzerklärung</a>. *</span></label>
     <label class="chk"><input type="checkbox" name="okSorge" required><span>Ich bin für die angemeldeten Kinder erziehungsberechtigt oder melde sie im Auftrag der Erziehungsberechtigten an. *</span></label>
     <p class="hint">* Pflichtangaben</p>
   </div>
@@ -296,7 +295,7 @@ footer .meta a:hover{color:var(--hl)}
     </div>
     <p class="err" id="ibanerr" hidden></p>
     <label class="chk" style="margin-top:18px"><input type="checkbox" name="okSepa" required><span><strong>SEPA-Lastschriftmandat:</strong> Ich ermächtige den Wintersportverein Glonn e.V., Haslacher Str. 27, 85625 Glonn (Gläubiger-Identifikationsnummer: <span id="glid">wird noch ergänzt</span>), das Nenngeld in Höhe von <strong id="mandatsum">15,00 €</strong> einmalig von meinem Konto mittels Lastschrift einzuziehen. Zugleich weise ich mein Kreditinstitut an, die vom Wintersportverein Glonn e.V. auf mein Konto gezogene Lastschrift einzulösen. Die Mandatsreferenz wird mir mit der Bestätigung per E-Mail mitgeteilt. Hinweis: Ich kann innerhalb von acht Wochen, beginnend mit dem Belastungsdatum, die Erstattung des belasteten Betrages verlangen. Es gelten dabei die mit meinem Kreditinstitut vereinbarten Bedingungen. *</span></label>
-    <p class="hint" id="payhint">In der Vorschau wird nichts übertragen und nichts abgebucht.</p>
+    <p class="hint" id="payhint"></p>
     <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
   </div>
 </section>
@@ -371,7 +370,7 @@ footer .meta a:hover{color:var(--hl)}
 <script>
 (function(){
   // Freischaltung: live=true erst, wenn Backend und Gläubiger-ID stehen
-  var GC={live:/[?&]test=1(&|$)/.test(location.search), api:'https://anmeldung.glonni.de/api/anmelden.php', glaeubigerId:'DE50ZZZ00000168334'};
+  var GC={live:true, schluss:Date.parse('2027-01-14T20:00:00+01:00'), api:'https://anmeldung.glonni.de/api/anmelden.php', glaeubigerId:'DE50ZZZ00000168334'};
   if(window.GC_TEST)for(var kx in window.GC_TEST)GC[kx]=window.GC_TEST[kx];
   var PREIS=15, kids=document.getElementById('kids'), tpl=document.getElementById('kidtpl'), form=document.getElementById('regform');
   var eur=function(n){return n.toFixed(2).replace('.',',')+' €'};
@@ -456,7 +455,8 @@ footer .meta a:hover{color:var(--hl)}
   form.addEventListener('change',function(e){var f=e.target.closest('.f,.chk');if(f)f.classList.remove('bad')});
   document.getElementById('back').addEventListener('click',function(){show(1)});
   if(GC.glaeubigerId)document.getElementById('glid').textContent=GC.glaeubigerId;
-  if(GC.live){document.getElementById('payhint').hidden=true;var pv=document.querySelector('.preview');if(pv)pv.innerHTML='<strong>Testmodus:</strong> Diese Anmeldung wird wirklich gespeichert und per E-Mail bestätigt. Testeinträge bitte danach in der Verwaltung löschen.'}
+  if(GC.live){document.getElementById('payhint').hidden=true}
+  if(GC.schluss&&Date.now()>GC.schluss){document.getElementById('zuhinweis').hidden=false;form.hidden=true;document.getElementById('sumbar').hidden=true;document.querySelector('.steps').hidden=true}
   form.elements.iban.addEventListener('input',function(){document.getElementById('ibanerr').hidden=true});
   form.elements.iban.addEventListener('blur',function(){var i=ibanOk(this.value);if(i)this.value=i.replace(/(.{4})/g,'$1 ').trim()});
   var paybtn=document.getElementById('paybtn'), busy=false;
