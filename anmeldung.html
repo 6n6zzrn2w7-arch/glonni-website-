@@ -253,14 +253,16 @@ footer .meta a:hover{color:var(--hl)}
 <!-- SCHRITT 1 -->
 <section id="step1">
   <div class="card">
-    <h2>Erziehungsberechtigte Person</h2>
+    <h2>Erziehungsberechtigte Person oder Vereinsvertretung</h2>
     <p class="hint">An diese Kontaktdaten schicken wir die Bestätigung und alle Infos zum Renntag.</p>
     <div class="grid2">
       <label class="f"><span>Vorname *</span><input type="text" name="pvor" autocomplete="given-name" required></label>
       <label class="f"><span>Nachname *</span><input type="text" name="pnach" autocomplete="family-name" required></label>
       <label class="f"><span>E-Mail *</span><input type="email" name="pmail" autocomplete="email" inputmode="email" required></label>
       <label class="f"><span>Telefon (am Renntag erreichbar) *</span><input type="tel" name="ptel" autocomplete="tel" inputmode="tel" required></label>
+      <label class="f wide"><span>Verein für alle Kinder (falls vorhanden)</span><input type="text" name="pverein" autocomplete="organization" placeholder="z. B. WSV Glonn e.V."></label>
     </div>
+    <p class="hint" style="margin:.8rem 0 0">Wer als Vereinsvertretung mehrere Kinder anmeldet, trägt den Verein hier einmal ein. Er wird bei jedem Kind übernommen und lässt sich dort einzeln ändern.</p>
   </div>
 
   <div id="kids"></div>
@@ -326,7 +328,7 @@ footer .meta a:hover{color:var(--hl)}
       <label class="f"><span>Nachname *</span><input type="text" data-k="nach" required></label>
       <label class="f"><span>Geburtsdatum *</span><input type="date" data-k="geb" min="2017-01-01" required></label>
       <fieldset class="f"><legend>Geschlecht (für die Wertung) *</legend><div class="seg"><label><input type="radio" data-k="g" value="Mädchen" required><span>Mädchen</span></label><label><input type="radio" data-k="g" value="Bub"><span>Bub</span></label></div></fieldset>
-      <label class="f wide"><span>Verein (falls vorhanden)</span><input type="text" data-k="verein" placeholder="z. B. WSV Glonn e.V."></label>
+      <label class="f wide"><span>Verein (falls vorhanden)</span><input type="text" data-k="verein"></label>
     </div>
     <p class="err" hidden></p>
   </div>
@@ -393,12 +395,20 @@ footer .meta a:hover{color:var(--hl)}
   function addKid(focus){
     var k=tpl.content.firstElementChild.cloneNode(true);
     k.querySelector('[data-k=geb]').max=new Date().toISOString().slice(0,10);
+    k.querySelector('[data-k=verein]').value=form.elements.pverein.value.trim();
     k.querySelector('.rm').addEventListener('click',function(){k.remove();renum()});
     k.addEventListener('input',function(){klasse(k)}); k.addEventListener('change',function(){klasse(k)});
     kids.appendChild(k); renum();
     if(focus){k.querySelector('input').focus();k.scrollIntoView({behavior:'smooth',block:'center'})}
   }
   document.getElementById('addkid').addEventListener('click',function(){addKid(true)});
+  // Verein einmal angeben: wird bei allen Kindern übernommen, die noch den bisherigen (oder keinen) Wert haben
+  var vereinAlt='';
+  form.elements.pverein.addEventListener('input',function(){
+    var neu=this.value.trim();
+    kids.querySelectorAll('[data-k=verein]').forEach(function(el){var v=el.value.trim();if(v===''||v===vereinAlt)el.value=neu});
+    vereinAlt=neu;
+  });
   addKid(false);
 
   function mark(el,bad){var f=el.closest('.f,.chk'); if(f)f.classList.toggle('bad',bad); return !bad}
